@@ -17,6 +17,10 @@ services:
     env_file: .env
     environment:
       CLIENTS_PATH: /data/features_test.parquet
+      # uvicorn reprend l'adresse du client dans X-Forwarded-For (posé par Caddy) pour la
+      # limite de débit. Sûr parce que le port n'est ouvert que sur 127.0.0.1 : de l'extérieur,
+      # seul Caddy l'atteint, et il écrase l'en-tête qu'enverrait le client.
+      FORWARDED_ALLOW_IPS: "*"
     volumes:
       - ./data:/data:ro
     # Joignable depuis la machine seulement : Caddy est la seule porte d'entrée publique (HTTPS).

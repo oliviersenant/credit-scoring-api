@@ -23,6 +23,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import ValidationError
 
+from app.limite import LimiteDebit
 from app.schemas import HealthResponse, ModelInfo, PredictionResponse
 from app.security import verifier_cle_api
 from scoring.clients import RegistreClients
@@ -42,7 +43,8 @@ Rend la **probabilité de défaut** d'un demandeur de crédit et la **décision*
   le schéma `DossierClient`.
 - `GET /predict/{sk_id_curr}` score un client connu, à partir de son identifiant.
 
-Les routes de prédiction demandent une clé d'API (bouton **Authorize**).
+Les routes de prédiction demandent une clé d'API (bouton **Authorize**) et sont limitées à
+60 appels par minute et par adresse IP (429 au-delà).
 """
 
 
@@ -75,6 +77,7 @@ def create_app(
         lifespan=lifespan,
     )
     app.state.reglages = reglages
+    limite = LimiteDebit(reglages.limite_par_minute)
     app.state.modele = modele
 
     @app.exception_handler(RequestValidationError)
@@ -144,8 +147,12 @@ def create_app(
         "/predict",
         response_model=PredictionResponse,
         tags=["prédiction"],
-        dependencies=[Depends(verifier_cle_api)],
-        responses={401: {"description": "Clé d'API absente ou invalide"}},
+        # La limite passe avant la clé : les essais de clés au hasard sont limités aussi.
+        dependencies=[Depends(limite), Depends(verifier_cle_api)],
+        responses={
+            401: {"description": "Clé d'API absente ou invalide"},
+            429: {"description": "Trop d'appels depuis cette adresse (voir Retry-After)"},
+        },
     )
     def predict(dossier: DossierClient, request: Request) -> PredictionResponse:  # type: ignore[valid-type]
         """Score un dossier complet. Tout écart au contrat (champ obligatoire manquant, champ
@@ -157,9 +164,10 @@ def create_app(
         "/predict/{sk_id_curr}",
         response_model=PredictionResponse,
         tags=["prédiction"],
-        dependencies=[Depends(verifier_cle_api)],
+        dependencies=[Depends(limite), Depends(verifier_cle_api)],
         responses={
             401: {"description": "Clé d'API absente ou invalide"},
+            429: {"description": "Trop d'appels depuis cette adresse (voir Retry-After)"},
             404: {"description": "Client inconnu"},
             422: {"description": "Le dossier enregistré viole le contrat d'entrée"},
             503: {"description": "Fichier clients non monté sur ce déploiement"},
