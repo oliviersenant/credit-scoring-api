@@ -1,7 +1,8 @@
-# CI/CD : lint et tests, puis image Docker.
+# CI/CD : lint et tests, puis image Docker, puis déploiement sur le VPS.
 #
 # - Sur une PR : ruff, pytest, et construction de l'image (le Dockerfile est testé avant le merge).
-# - Sur main : en plus, l'image est publiée sur GHCR, étiquetée par le SHA du commit.
+# - Sur main : en plus, l'image est publiée sur GHCR (étiquette = SHA du commit), déployée sur le
+#   VPS par deploy/deploy.sh, puis vérifiée de l'extérieur sur https://scoring.senant.dev.
 #
 # Le job « Lint & tests » est le check obligatoire de la protection de main : aucun merge sans
 # qu'il soit vert. Chaque job dépend du précédent (needs) : on ne publie jamais une image dont
@@ -15,10 +16,11 @@ on:
   pull_request:
     branches: [main]
 
-# Deux pushs rapprochés sur la même branche : le second annule le premier, encore en cours.
+# Deux pushs rapprochés sur une PR : le second annule le premier, encore en cours. Jamais sur
+# main : annuler un pipeline en plein déploiement laisserait le serveur entre deux versions.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -85,3 +87,45 @@ jobs:
             ${{ env.IMAGE }}:main
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  deploy:
+    name: Déploiement VPS
+    needs: image
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Environnement GitHub « production » : il porte les secrets du VPS, qu'aucun job de PR ne
+    # peut lire, et garde l'historique des déploiements.
+    environment:
+      name: production
+      url: https://scoring.senant.dev/docs
+    steps:
+      # Clé dédiée à la CI. Sur le VPS, elle ne peut lancer que deploy.sh (voir ce fichier).
+      # known_hosts fixe l'empreinte du serveur : un faux serveur ferait échouer la connexion.
+      - name: Préparer la connexion SSH
+        env:
+          CLE: ${{ secrets.VPS_SSH_KEY }}
+          HOTES: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$CLE" > ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy
+          printf '%s\n' "$HOTES" > ~/.ssh/known_hosts
+
+      # deploy.sh relance l'ancienne version si la nouvelle n'est pas saine, et sort en erreur :
+      # ce job passe au rouge, mais le service est rétabli.
+      - name: Déployer ${{ github.sha }}
+        run: ssh -i ~/.ssh/id_deploy -o BatchMode=yes deploy@${{ secrets.VPS_HOST }} "$GITHUB_SHA"
+
+      # Smoke test de l'extérieur, comme un client : DNS, HTTPS, Caddy, conteneur, modèle.
+      # Exige le bon commit : l'ancienne version qui répondrait encore ne suffit pas.
+      - name: Smoke test https://scoring.senant.dev/health
+        run: |
+          for essai in $(seq 10); do
+            if curl -fsS --max-time 5 https://scoring.senant.dev/health \
+               | jq -e --arg sha "$GITHUB_SHA" '.status == "ok" and .commit == $sha'; then
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "::error::scoring.senant.dev ne sert pas le commit $GITHUB_SHA"
+          exit 1

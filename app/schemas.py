@@ -18,6 +18,7 @@ class PredictionResponse(BaseModel):
 class HealthResponse(BaseModel):
     status: Literal["ok"]
     model_version: str
+    commit: str = Field(description="Commit du code servi")
     clients_connus: int | None = Field(description="Taille du fichier clients, absent si non monté")
 
 

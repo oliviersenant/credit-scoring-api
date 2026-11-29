@@ -1,0 +1,58 @@
+# Production sur le VPS, sous l'utilisateur `deploy` (Docker sans root). Copié dans
+# ~/scoring/docker-compose.yml et lancé par deploy.sh, jamais à la main :
+#
+#   ~/scoring/
+#   ├── docker-compose.yml     ce fichier
+#   ├── deploy.sh              seule commande permise à la clé SSH de la CI
+#   ├── .env                   API_KEY (chmod 600), jamais dans git ni dans l'image
+#   ├── data/features_test.parquet
+#   └── etiquette              SHA de l'image en service, écrit par deploy.sh
+#
+# L'image est tirée de GHCR par son SHA de commit (IMAGE_TAG, fourni par deploy.sh) : la
+# version qui tourne est toujours un commit précis de main.
+
+services:
+  api:
+    image: ${IMAGE:-ghcr.io/oliviersenant/credit-scoring-api}:${IMAGE_TAG:?IMAGE_TAG manquant}
+    env_file: .env
+    environment:
+      CLIENTS_PATH: /data/features_test.parquet
+      # uvicorn reprend l'adresse du client dans X-Forwarded-For (posé par Caddy) pour la
+      # limite de débit. Sûr parce que le port n'est ouvert que sur 127.0.0.1 : de l'extérieur,
+      # seul Caddy l'atteint, et il écrase l'en-tête qu'enverrait le client.
+      FORWARDED_ALLOW_IPS: "*"
+    volumes:
+      - ./data:/data:ro
+    # Joignable depuis la machine seulement : Caddy est la seule porte d'entrée publique (HTTPS).
+    ports:
+      - "127.0.0.1:8010:8000"
+    restart: unless-stopped
+
+    # Durcissement : système de fichiers en lecture seule, aucun privilège noyau.
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+
+    # Bornes de ressources : 2 vCPU et 8 Go partagés avec Nova et n8n. Le conteneur pèse
+    # ~400 Mo en mémoire avec le fichier clients chargé.
+    mem_limit: 1g
+    cpus: 1.5
+
+    # Pendant le démarrage, vérification toutes les 2 s au lieu de 30 : deploy.sh attend que le
+    # conteneur soit sain (`up --wait`) avant de conclure, autant le savoir vite.
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+      start_interval: 2s
+
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
