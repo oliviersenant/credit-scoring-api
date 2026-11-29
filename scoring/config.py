@@ -1,0 +1,19 @@
+"""Réglages, lus dans l'environnement ou dans `.env` (voir `.env.example`)."""
+
+from pathlib import Path
+
+from pydantic import SecretStr
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+RACINE = Path(__file__).resolve().parents[1]
+
+
+class Reglages(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
+    # Obligatoire : sans clé, l'API refuse de démarrer plutôt que de s'ouvrir à tous.
+    api_key: SecretStr
+    artefacts_dir: Path = RACINE / "artefacts"
+    # Fichier des clients connus, pour GET /predict/{sk_id_curr}. Facultatif : sans lui, l'API
+    # démarre et cette route répond 503. Jamais copié dans l'image (licence Home Credit).
+    clients_path: Path | None = None

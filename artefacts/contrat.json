@@ -1,0 +1,5243 @@
+{
+ "modele": {
+  "nom": "credit-scoring",
+  "version": 3,
+  "sha256": "b3dcf38eb08d8c176590936b8c9f984416f5696a9f5b4e02990883f4f3037f45"
+ },
+ "genere_le": "2026-11-29T14:22:45+00:00",
+ "lignes_entrainement": 307511,
+ "variables": [
+  {
+   "nom": "NAME_CONTRACT_TYPE",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "categorie",
+   "modalites": [
+    "Cash loans",
+    "Revolving loans"
+   ]
+  },
+  {
+   "nom": "CODE_GENDER",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "categorie",
+   "modalites": [
+    "F",
+    "M",
+    "XNA"
+   ]
+  },
+  {
+   "nom": "FLAG_OWN_CAR",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "categorie",
+   "modalites": [
+    "N",
+    "Y"
+   ]
+  },
+  {
+   "nom": "FLAG_OWN_REALTY",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "categorie",
+   "modalites": [
+    "N",
+    "Y"
+   ]
+  },
+  {
+   "nom": "CNT_CHILDREN",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    19.0
+   ],
+   "bornes": {
+    "ge": 0,
+    "le": 30
+   },
+   "raison_bornes": "nombre d'enfants"
+  },
+  {
+   "nom": "AMT_INCOME_TOTAL",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "nombre",
+   "plage_entrainement": [
+    25650.0,
+    117000000.0
+   ],
+   "bornes": {
+    "gt": 0
+   },
+   "raison_bornes": "montant strictement positif"
+  },
+  {
+   "nom": "AMT_CREDIT",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "nombre",
+   "plage_entrainement": [
+    45000.0,
+    4050000.0
+   ],
+   "bornes": {
+    "gt": 0
+   },
+   "raison_bornes": "montant strictement positif"
+  },
+  {
+   "nom": "AMT_ANNUITY",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0,
+   "type": "nombre",
+   "plage_entrainement": [
+    1615.5,
+    258025.5
+   ],
+   "bornes": {
+    "gt": 0
+   },
+   "raison_bornes": "montant strictement positif"
+  },
+  {
+   "nom": "NAME_TYPE_SUITE",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0042,
+   "type": "categorie",
+   "modalites": [
+    "Children",
+    "Family",
+    "Group of people",
+    "Other_A",
+    "Other_B",
+    "Spouse, partner",
+    "Unaccompanied"
+   ]
+  },
+  {
+   "nom": "NAME_INCOME_TYPE",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "categorie",
+   "modalites": [
+    "Businessman",
+    "Commercial associate",
+    "Maternity leave",
+    "Pensioner",
+    "State servant",
+    "Student",
+    "Unemployed",
+    "Working"
+   ]
+  },
+  {
+   "nom": "NAME_EDUCATION_TYPE",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "categorie",
+   "modalites": [
+    "Academic degree",
+    "Higher education",
+    "Incomplete higher",
+    "Lower secondary",
+    "Secondary / secondary special"
+   ]
+  },
+  {
+   "nom": "NAME_FAMILY_STATUS",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "categorie",
+   "modalites": [
+    "Civil marriage",
+    "Married",
+    "Separated",
+    "Single / not married",
+    "Unknown",
+    "Widow"
+   ]
+  },
+  {
+   "nom": "NAME_HOUSING_TYPE",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "categorie",
+   "modalites": [
+    "Co-op apartment",
+    "House / apartment",
+    "Municipal apartment",
+    "Office apartment",
+    "Rented apartment",
+    "With parents"
+   ]
+  },
+  {
+   "nom": "REGION_POPULATION_RELATIVE",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0002899999963119626,
+    0.07250799983739853
+   ],
+   "bornes": {
+    "gt": 0,
+    "le": 1
+   },
+   "raison_bornes": "part de la population"
+  },
+  {
+   "nom": "DAYS_BIRTH",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "nombre",
+   "plage_entrainement": [
+    -25229.0,
+    -7489.0
+   ],
+   "bornes": {
+    "ge": -36525.0,
+    "le": -6574.5
+   },
+   "raison_bornes": "âge entre 18 et 100 ans, en jours avant la demande"
+  },
+  {
+   "nom": "DAYS_EMPLOYED",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "nombre",
+   "plage_entrainement": [
+    -17912.0,
+    0.0
+   ],
+   "bornes": {
+    "le": 0
+   },
+   "raison_bornes": "nombre de jours avant la demande",
+   "valeurs_speciales": [
+    365243
+   ]
+  },
+  {
+   "nom": "DAYS_REGISTRATION",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "nombre",
+   "plage_entrainement": [
+    -24672.0,
+    0.0
+   ],
+   "bornes": {
+    "le": 0
+   },
+   "raison_bornes": "nombre de jours avant la demande"
+  },
+  {
+   "nom": "DAYS_ID_PUBLISH",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "nombre",
+   "plage_entrainement": [
+    -7197.0,
+    0.0
+   ],
+   "bornes": {
+    "le": 0
+   },
+   "raison_bornes": "nombre de jours avant la demande"
+  },
+  {
+   "nom": "OWN_CAR_AGE",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.6599,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    91.0
+   ],
+   "bornes": {
+    "ge": 0,
+    "le": 100
+   },
+   "raison_bornes": "âge du véhicule en années"
+  },
+  {
+   "nom": "FLAG_WORK_PHONE",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ],
+   "bornes": {
+    "ge": 0,
+    "le": 1
+   },
+   "raison_bornes": "indicateur 0/1"
+  },
+  {
+   "nom": "FLAG_CONT_MOBILE",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ],
+   "bornes": {
+    "ge": 0,
+    "le": 1
+   },
+   "raison_bornes": "indicateur 0/1"
+  },
+  {
+   "nom": "FLAG_PHONE",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ],
+   "bornes": {
+    "ge": 0,
+    "le": 1
+   },
+   "raison_bornes": "indicateur 0/1"
+  },
+  {
+   "nom": "FLAG_EMAIL",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ],
+   "bornes": {
+    "ge": 0,
+    "le": 1
+   },
+   "raison_bornes": "indicateur 0/1"
+  },
+  {
+   "nom": "OCCUPATION_TYPE",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.3135,
+   "type": "categorie",
+   "modalites": [
+    "Accountants",
+    "Cleaning staff",
+    "Cooking staff",
+    "Core staff",
+    "Drivers",
+    "HR staff",
+    "High skill tech staff",
+    "IT staff",
+    "Laborers",
+    "Low-skill Laborers",
+    "Managers",
+    "Medicine staff",
+    "Private service staff",
+    "Realty agents",
+    "Sales staff",
+    "Secretaries",
+    "Security staff",
+    "Waiters/barmen staff"
+   ]
+  },
+  {
+   "nom": "CNT_FAM_MEMBERS",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0,
+   "type": "nombre",
+   "plage_entrainement": [
+    1.0,
+    20.0
+   ],
+   "bornes": {
+    "ge": 1,
+    "le": 40
+   },
+   "raison_bornes": "taille du foyer, demandeur compris"
+  },
+  {
+   "nom": "REGION_RATING_CLIENT",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "nombre",
+   "plage_entrainement": [
+    1.0,
+    3.0
+   ],
+   "bornes": {
+    "ge": 1,
+    "le": 3
+   },
+   "raison_bornes": "note de région de 1 à 3"
+  },
+  {
+   "nom": "REGION_RATING_CLIENT_W_CITY",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "nombre",
+   "plage_entrainement": [
+    1.0,
+    3.0
+   ],
+   "bornes": {
+    "ge": 1,
+    "le": 3
+   },
+   "raison_bornes": "note de région de 1 à 3"
+  },
+  {
+   "nom": "WEEKDAY_APPR_PROCESS_START",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "categorie",
+   "modalites": [
+    "FRIDAY",
+    "MONDAY",
+    "SATURDAY",
+    "SUNDAY",
+    "THURSDAY",
+    "TUESDAY",
+    "WEDNESDAY"
+   ]
+  },
+  {
+   "nom": "HOUR_APPR_PROCESS_START",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    23.0
+   ],
+   "bornes": {
+    "ge": 0,
+    "le": 23
+   },
+   "raison_bornes": "heure de la demande"
+  },
+  {
+   "nom": "REG_REGION_NOT_LIVE_REGION",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ],
+   "bornes": {
+    "ge": 0,
+    "le": 1
+   },
+   "raison_bornes": "indicateur 0/1"
+  },
+  {
+   "nom": "REG_REGION_NOT_WORK_REGION",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ],
+   "bornes": {
+    "ge": 0,
+    "le": 1
+   },
+   "raison_bornes": "indicateur 0/1"
+  },
+  {
+   "nom": "LIVE_REGION_NOT_WORK_REGION",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ],
+   "bornes": {
+    "ge": 0,
+    "le": 1
+   },
+   "raison_bornes": "indicateur 0/1"
+  },
+  {
+   "nom": "REG_CITY_NOT_LIVE_CITY",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ],
+   "bornes": {
+    "ge": 0,
+    "le": 1
+   },
+   "raison_bornes": "indicateur 0/1"
+  },
+  {
+   "nom": "REG_CITY_NOT_WORK_CITY",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ],
+   "bornes": {
+    "ge": 0,
+    "le": 1
+   },
+   "raison_bornes": "indicateur 0/1"
+  },
+  {
+   "nom": "LIVE_CITY_NOT_WORK_CITY",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ],
+   "bornes": {
+    "ge": 0,
+    "le": 1
+   },
+   "raison_bornes": "indicateur 0/1"
+  },
+  {
+   "nom": "ORGANIZATION_TYPE",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "categorie",
+   "modalites": [
+    "Advertising",
+    "Agriculture",
+    "Bank",
+    "Business Entity Type 1",
+    "Business Entity Type 2",
+    "Business Entity Type 3",
+    "Cleaning",
+    "Construction",
+    "Culture",
+    "Electricity",
+    "Emergency",
+    "Government",
+    "Hotel",
+    "Housing",
+    "Industry: type 1",
+    "Industry: type 10",
+    "Industry: type 11",
+    "Industry: type 12",
+    "Industry: type 13",
+    "Industry: type 2",
+    "Industry: type 3",
+    "Industry: type 4",
+    "Industry: type 5",
+    "Industry: type 6",
+    "Industry: type 7",
+    "Industry: type 8",
+    "Industry: type 9",
+    "Insurance",
+    "Kindergarten",
+    "Legal Services",
+    "Medicine",
+    "Military",
+    "Mobile",
+    "Other",
+    "Police",
+    "Postal",
+    "Realtor",
+    "Religion",
+    "Restaurant",
+    "School",
+    "Security",
+    "Security Ministries",
+    "Self-employed",
+    "Services",
+    "Telecom",
+    "Trade: type 1",
+    "Trade: type 2",
+    "Trade: type 3",
+    "Trade: type 4",
+    "Trade: type 5",
+    "Trade: type 6",
+    "Trade: type 7",
+    "Transport: type 1",
+    "Transport: type 2",
+    "Transport: type 3",
+    "Transport: type 4",
+    "University",
+    "XNA"
+   ]
+  },
+  {
+   "nom": "EXT_SOURCE_1",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.5638,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.014568132348358631,
+    0.9626927971839905
+   ],
+   "bornes": {
+    "ge": 0,
+    "le": 1
+   },
+   "raison_bornes": "score externe normalisé"
+  },
+  {
+   "nom": "EXT_SOURCE_2",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0021,
+   "type": "nombre",
+   "plage_entrainement": [
+    8.173616805606798e-08,
+    0.8549996614456177
+   ],
+   "bornes": {
+    "ge": 0,
+    "le": 1
+   },
+   "raison_bornes": "score externe normalisé"
+  },
+  {
+   "nom": "EXT_SOURCE_3",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1983,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0005272652488201857,
+    0.8960095643997192
+   ],
+   "bornes": {
+    "ge": 0,
+    "le": 1
+   },
+   "raison_bornes": "score externe normalisé"
+  },
+  {
+   "nom": "APARTMENTS_AVG",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.5075,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "BASEMENTAREA_AVG",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.5852,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "YEARS_BEGINEXPLUATATION_AVG",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.4878,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "YEARS_BUILD_AVG",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.665,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "COMMONAREA_AVG",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.6987,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "ELEVATORS_AVG",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.533,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "ENTRANCES_AVG",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.5035,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "FLOORSMAX_AVG",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.4976,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "FLOORSMIN_AVG",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.6785,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "LANDAREA_AVG",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.5938,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "LIVINGAREA_AVG",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.5019,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "NONLIVINGAPARTMENTS_AVG",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.6943,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "NONLIVINGAREA_AVG",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.5518,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "FONDKAPREMONT_MODE",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.6839,
+   "type": "categorie",
+   "modalites": [
+    "not specified",
+    "org spec account",
+    "reg oper account",
+    "reg oper spec account"
+   ]
+  },
+  {
+   "nom": "HOUSETYPE_MODE",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.5018,
+   "type": "categorie",
+   "modalites": [
+    "block of flats",
+    "specific housing",
+    "terraced house"
+   ]
+  },
+  {
+   "nom": "TOTALAREA_MODE",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.4827,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "WALLSMATERIAL_MODE",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.5084,
+   "type": "categorie",
+   "modalites": [
+    "Block",
+    "Mixed",
+    "Monolithic",
+    "Others",
+    "Panel",
+    "Stone, brick",
+    "Wooden"
+   ]
+  },
+  {
+   "nom": "EMERGENCYSTATE_MODE",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.474,
+   "type": "categorie",
+   "modalites": [
+    "No",
+    "Yes"
+   ]
+  },
+  {
+   "nom": "OBS_30_CNT_SOCIAL_CIRCLE",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0033,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    348.0
+   ]
+  },
+  {
+   "nom": "DEF_30_CNT_SOCIAL_CIRCLE",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0033,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    34.0
+   ]
+  },
+  {
+   "nom": "DEF_60_CNT_SOCIAL_CIRCLE",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0033,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    24.0
+   ]
+  },
+  {
+   "nom": "DAYS_LAST_PHONE_CHANGE",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0,
+   "type": "nombre",
+   "plage_entrainement": [
+    -4292.0,
+    0.0
+   ],
+   "bornes": {
+    "le": 0
+   },
+   "raison_bornes": "nombre de jours avant la demande"
+  },
+  {
+   "nom": "FLAG_DOCUMENT_3",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ],
+   "bornes": {
+    "ge": 0,
+    "le": 1
+   },
+   "raison_bornes": "indicateur 0/1"
+  },
+  {
+   "nom": "FLAG_DOCUMENT_5",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ],
+   "bornes": {
+    "ge": 0,
+    "le": 1
+   },
+   "raison_bornes": "indicateur 0/1"
+  },
+  {
+   "nom": "FLAG_DOCUMENT_6",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ],
+   "bornes": {
+    "ge": 0,
+    "le": 1
+   },
+   "raison_bornes": "indicateur 0/1"
+  },
+  {
+   "nom": "FLAG_DOCUMENT_8",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ],
+   "bornes": {
+    "ge": 0,
+    "le": 1
+   },
+   "raison_bornes": "indicateur 0/1"
+  },
+  {
+   "nom": "FLAG_DOCUMENT_9",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ],
+   "bornes": {
+    "ge": 0,
+    "le": 1
+   },
+   "raison_bornes": "indicateur 0/1"
+  },
+  {
+   "nom": "FLAG_DOCUMENT_11",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ],
+   "bornes": {
+    "ge": 0,
+    "le": 1
+   },
+   "raison_bornes": "indicateur 0/1"
+  },
+  {
+   "nom": "FLAG_DOCUMENT_13",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ],
+   "bornes": {
+    "ge": 0,
+    "le": 1
+   },
+   "raison_bornes": "indicateur 0/1"
+  },
+  {
+   "nom": "FLAG_DOCUMENT_14",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ],
+   "bornes": {
+    "ge": 0,
+    "le": 1
+   },
+   "raison_bornes": "indicateur 0/1"
+  },
+  {
+   "nom": "FLAG_DOCUMENT_15",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ],
+   "bornes": {
+    "ge": 0,
+    "le": 1
+   },
+   "raison_bornes": "indicateur 0/1"
+  },
+  {
+   "nom": "FLAG_DOCUMENT_16",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ],
+   "bornes": {
+    "ge": 0,
+    "le": 1
+   },
+   "raison_bornes": "indicateur 0/1"
+  },
+  {
+   "nom": "FLAG_DOCUMENT_18",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ],
+   "bornes": {
+    "ge": 0,
+    "le": 1
+   },
+   "raison_bornes": "indicateur 0/1"
+  },
+  {
+   "nom": "AMT_REQ_CREDIT_BUREAU_HOUR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.135,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    4.0
+   ],
+   "bornes": {
+    "ge": 0
+   },
+   "raison_bornes": "nombre de demandes"
+  },
+  {
+   "nom": "AMT_REQ_CREDIT_BUREAU_DAY",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.135,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    9.0
+   ],
+   "bornes": {
+    "ge": 0
+   },
+   "raison_bornes": "nombre de demandes"
+  },
+  {
+   "nom": "AMT_REQ_CREDIT_BUREAU_WEEK",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.135,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    8.0
+   ],
+   "bornes": {
+    "ge": 0
+   },
+   "raison_bornes": "nombre de demandes"
+  },
+  {
+   "nom": "AMT_REQ_CREDIT_BUREAU_MON",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.135,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    27.0
+   ],
+   "bornes": {
+    "ge": 0
+   },
+   "raison_bornes": "nombre de demandes"
+  },
+  {
+   "nom": "AMT_REQ_CREDIT_BUREAU_QRT",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.135,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    261.0
+   ],
+   "bornes": {
+    "ge": 0
+   },
+   "raison_bornes": "nombre de demandes"
+  },
+  {
+   "nom": "AMT_REQ_CREDIT_BUREAU_YEAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.135,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    25.0
+   ],
+   "bornes": {
+    "ge": 0
+   },
+   "raison_bornes": "nombre de demandes"
+  },
+  {
+   "nom": "BURO_COMPTE",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    116.0
+   ]
+  },
+  {
+   "nom": "BURO_DAYS_CREDIT_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1431,
+   "type": "nombre",
+   "plage_entrainement": [
+    -2922.0,
+    0.0
+   ]
+  },
+  {
+   "nom": "BURO_DAYS_CREDIT_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1431,
+   "type": "nombre",
+   "plage_entrainement": [
+    -2922.0,
+    0.0
+   ]
+  },
+  {
+   "nom": "BURO_DAYS_CREDIT_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1431,
+   "type": "nombre",
+   "plage_entrainement": [
+    -2922.0,
+    0.0
+   ]
+  },
+  {
+   "nom": "BURO_DAYS_CREDIT_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1431,
+   "type": "nombre",
+   "plage_entrainement": [
+    -80050.0,
+    0.0
+   ]
+  },
+  {
+   "nom": "BURO_DAYS_CREDIT_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.2605,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    4173160.5
+   ]
+  },
+  {
+   "nom": "BURO_CREDIT_DAY_OVERDUE_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1431,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    2792.0
+   ]
+  },
+  {
+   "nom": "BURO_CREDIT_DAY_OVERDUE_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1431,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    2776.0
+   ]
+  },
+  {
+   "nom": "BURO_DAYS_CREDIT_ENDDATE_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1505,
+   "type": "nombre",
+   "plage_entrainement": [
+    -42060.0,
+    31198.0
+   ]
+  },
+  {
+   "nom": "BURO_DAYS_CREDIT_ENDDATE_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1505,
+   "type": "nombre",
+   "plage_entrainement": [
+    -41875.0,
+    31199.0
+   ]
+  },
+  {
+   "nom": "BURO_DAYS_CREDIT_ENDDATE_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1505,
+   "type": "nombre",
+   "plage_entrainement": [
+    -41875.0,
+    31198.0
+   ]
+  },
+  {
+   "nom": "BURO_DAYS_CREDIT_ENDDATE_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1431,
+   "type": "nombre",
+   "plage_entrainement": [
+    -155271.0,
+    214193.0
+   ]
+  },
+  {
+   "nom": "BURO_DAYS_CREDIT_ENDDATE_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.2756,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1499109760.0
+   ]
+  },
+  {
+   "nom": "BURO_DAYS_ENDDATE_FACT_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.2509,
+   "type": "nombre",
+   "plage_entrainement": [
+    -42023.0,
+    0.0
+   ]
+  },
+  {
+   "nom": "BURO_DAYS_ENDDATE_FACT_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.2509,
+   "type": "nombre",
+   "plage_entrainement": [
+    -2887.0,
+    0.0
+   ]
+  },
+  {
+   "nom": "BURO_DAYS_ENDDATE_FACT_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.2509,
+   "type": "nombre",
+   "plage_entrainement": [
+    -8376.5,
+    0.0
+   ]
+  },
+  {
+   "nom": "BURO_DAYS_ENDDATE_FACT_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1431,
+   "type": "nombre",
+   "plage_entrainement": [
+    -74646.0,
+    0.0
+   ]
+  },
+  {
+   "nom": "BURO_DAYS_ENDDATE_FACT_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.4245,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    272637184.0
+   ]
+  },
+  {
+   "nom": "BURO_AMT_CREDIT_MAX_OVERDUE_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.402,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    115987184.0
+   ]
+  },
+  {
+   "nom": "BURO_AMT_CREDIT_MAX_OVERDUE_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1431,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    115987184.0
+   ]
+  },
+  {
+   "nom": "BURO_AMT_CREDIT_MAX_OVERDUE_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.6144,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    4494681127780352.0
+   ]
+  },
+  {
+   "nom": "BURO_CNT_CREDIT_PROLONG_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1431,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    6.0
+   ]
+  },
+  {
+   "nom": "BURO_CNT_CREDIT_PROLONG_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1431,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    9.0
+   ]
+  },
+  {
+   "nom": "BURO_CNT_CREDIT_PROLONG_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1431,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    6.0
+   ]
+  },
+  {
+   "nom": "BURO_CNT_CREDIT_PROLONG_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.2605,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    12.799999237060547
+   ]
+  },
+  {
+   "nom": "BURO_AMT_CREDIT_SUM_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1432,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    142290000.0
+   ]
+  },
+  {
+   "nom": "BURO_AMT_CREDIT_SUM_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1432,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    396000000.0
+   ]
+  },
+  {
+   "nom": "BURO_AMT_CREDIT_SUM_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1432,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    198072352.0
+   ]
+  },
+  {
+   "nom": "BURO_AMT_CREDIT_SUM_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1431,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1017957888.0
+   ]
+  },
+  {
+   "nom": "BURO_AMT_CREDIT_SUM_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.2605,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    7.83507175589806e+16
+   ]
+  },
+  {
+   "nom": "BURO_AMT_CREDIT_SUM_DEBT_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1671,
+   "type": "nombre",
+   "plage_entrainement": [
+    -4705600.5,
+    43650000.0
+   ]
+  },
+  {
+   "nom": "BURO_AMT_CREDIT_SUM_DEBT_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1671,
+   "type": "nombre",
+   "plage_entrainement": [
+    -1083614.625,
+    43650000.0
+   ]
+  },
+  {
+   "nom": "BURO_AMT_CREDIT_SUM_DEBT_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1431,
+   "type": "nombre",
+   "plage_entrainement": [
+    -6981558.5,
+    334498304.0
+   ]
+  },
+  {
+   "nom": "BURO_AMT_CREDIT_SUM_DEBT_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.3037,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    2919096534433792.0
+   ]
+  },
+  {
+   "nom": "BURO_AMT_CREDIT_SUM_LIMIT_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.2116,
+   "type": "nombre",
+   "plage_entrainement": [
+    -586406.125,
+    4500000.0
+   ]
+  },
+  {
+   "nom": "BURO_AMT_CREDIT_SUM_LIMIT_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.2116,
+   "type": "nombre",
+   "plage_entrainement": [
+    -97891.65625,
+    4500000.0
+   ]
+  },
+  {
+   "nom": "BURO_AMT_CREDIT_SUM_LIMIT_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1431,
+   "type": "nombre",
+   "plage_entrainement": [
+    -579854.125,
+    8129328.5
+   ]
+  },
+  {
+   "nom": "BURO_AMT_CREDIT_SUM_LIMIT_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.3755,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    6749999857664.0
+   ]
+  },
+  {
+   "nom": "BURO_AMT_CREDIT_SUM_OVERDUE_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1431,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    3756681.0
+   ]
+  },
+  {
+   "nom": "BURO_AMT_CREDIT_SUM_OVERDUE_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1431,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1617403.5
+   ]
+  },
+  {
+   "nom": "BURO_AMT_CREDIT_SUM_OVERDUE_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.2605,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    3528163328000.0
+   ]
+  },
+  {
+   "nom": "BURO_DAYS_CREDIT_UPDATE_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1431,
+   "type": "nombre",
+   "plage_entrainement": [
+    -41947.0,
+    14.0
+   ]
+  },
+  {
+   "nom": "BURO_DAYS_CREDIT_UPDATE_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1431,
+   "type": "nombre",
+   "plage_entrainement": [
+    -41890.0,
+    372.0
+   ]
+  },
+  {
+   "nom": "BURO_DAYS_CREDIT_UPDATE_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1431,
+   "type": "nombre",
+   "plage_entrainement": [
+    -41890.0,
+    14.0
+   ]
+  },
+  {
+   "nom": "BURO_DAYS_CREDIT_UPDATE_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1431,
+   "type": "nombre",
+   "plage_entrainement": [
+    -90065.0,
+    14.0
+   ]
+  },
+  {
+   "nom": "BURO_DAYS_CREDIT_UPDATE_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.2605,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    876883456.0
+   ]
+  },
+  {
+   "nom": "BURO_AMT_ANNUITY_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7398,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    24016036.0
+   ]
+  },
+  {
+   "nom": "BURO_AMT_ANNUITY_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7398,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    59586684.0
+   ]
+  },
+  {
+   "nom": "BURO_AMT_ANNUITY_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1431,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    68504272.0
+   ]
+  },
+  {
+   "nom": "BURO_AMT_ANNUITY_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7966,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1488421721735168.0
+   ]
+  },
+  {
+   "nom": "BURO_BB_COMPTE_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7001,
+   "type": "nombre",
+   "plage_entrainement": [
+    1.0,
+    97.0
+   ]
+  },
+  {
+   "nom": "BURO_BB_COMPTE_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7001,
+   "type": "nombre",
+   "plage_entrainement": [
+    1.0,
+    97.0
+   ]
+  },
+  {
+   "nom": "BURO_BB_COMPTE_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7001,
+   "type": "nombre",
+   "plage_entrainement": [
+    1.0,
+    97.0
+   ]
+  },
+  {
+   "nom": "BURO_BB_COMPTE_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1431,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    2657.0
+   ]
+  },
+  {
+   "nom": "BURO_BB_COMPTE_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7397,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    4418.0
+   ]
+  },
+  {
+   "nom": "BURO_BB_MONTHS_BALANCE_MAX_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7001,
+   "type": "nombre",
+   "plage_entrainement": [
+    -95.0,
+    0.0
+   ]
+  },
+  {
+   "nom": "BURO_BB_MONTHS_BALANCE_MAX_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7001,
+   "type": "nombre",
+   "plage_entrainement": [
+    -92.0,
+    0.0
+   ]
+  },
+  {
+   "nom": "BURO_BB_MONTHS_BALANCE_MAX_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7001,
+   "type": "nombre",
+   "plage_entrainement": [
+    -92.0,
+    0.0
+   ]
+  },
+  {
+   "nom": "BURO_BB_MONTHS_BALANCE_MAX_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1431,
+   "type": "nombre",
+   "plage_entrainement": [
+    -2030.0,
+    0.0
+   ]
+  },
+  {
+   "nom": "BURO_BB_MONTHS_BALANCE_MAX_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7397,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    4232.0
+   ]
+  },
+  {
+   "nom": "BURO_BB_MONTHS_BALANCE_MEAN_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7001,
+   "type": "nombre",
+   "plage_entrainement": [
+    -95.0,
+    0.0
+   ]
+  },
+  {
+   "nom": "BURO_BB_MONTHS_BALANCE_MEAN_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7001,
+   "type": "nombre",
+   "plage_entrainement": [
+    -92.5,
+    0.0
+   ]
+  },
+  {
+   "nom": "BURO_BB_MONTHS_BALANCE_MEAN_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7397,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    4140.5
+   ]
+  },
+  {
+   "nom": "BURO_BB_MONTHS_BALANCE_SUM_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7001,
+   "type": "nombre",
+   "plage_entrainement": [
+    -4656.0,
+    0.0
+   ]
+  },
+  {
+   "nom": "BURO_BB_MONTHS_BALANCE_SUM_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7001,
+   "type": "nombre",
+   "plage_entrainement": [
+    -4656.0,
+    0.0
+   ]
+  },
+  {
+   "nom": "BURO_BB_MONTHS_BALANCE_SUM_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7001,
+   "type": "nombre",
+   "plage_entrainement": [
+    -4656.0,
+    0.0
+   ]
+  },
+  {
+   "nom": "BURO_BB_MONTHS_BALANCE_SUM_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7397,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    10392240.0
+   ]
+  },
+  {
+   "nom": "BURO_BB_MONTHS_BALANCE_VAR_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7008,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.5,
+    792.1666870117188
+   ]
+  },
+  {
+   "nom": "BURO_BB_MONTHS_BALANCE_VAR_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7407,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    300700.125
+   ]
+  },
+  {
+   "nom": "BURO_BB_STATUS_0_PART_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7001,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "BURO_BB_STATUS_0_PART_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7001,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "BURO_BB_STATUS_0_PART_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7001,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "BURO_BB_STATUS_0_PART_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1431,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    30.792213439941406
+   ]
+  },
+  {
+   "nom": "BURO_BB_STATUS_0_PART_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7397,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    0.5
+   ]
+  },
+  {
+   "nom": "BURO_BB_STATUS_1_PART_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7001,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    0.8333333134651184
+   ]
+  },
+  {
+   "nom": "BURO_BB_STATUS_1_PART_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7001,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "BURO_BB_STATUS_1_PART_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7001,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    0.8333333134651184
+   ]
+  },
+  {
+   "nom": "BURO_BB_STATUS_1_PART_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1431,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    6.545454978942871
+   ]
+  },
+  {
+   "nom": "BURO_BB_STATUS_1_PART_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7397,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    0.28125
+   ]
+  },
+  {
+   "nom": "BURO_BB_STATUS_C_PART_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7001,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "BURO_BB_STATUS_C_PART_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7001,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "BURO_BB_STATUS_C_PART_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7001,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "BURO_BB_STATUS_C_PART_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1431,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    73.44710540771484
+   ]
+  },
+  {
+   "nom": "BURO_BB_STATUS_C_PART_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7397,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    0.5
+   ]
+  },
+  {
+   "nom": "BURO_BB_STATUS_X_PART_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7001,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "BURO_BB_STATUS_X_PART_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7001,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "BURO_BB_STATUS_X_PART_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7001,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "BURO_BB_STATUS_X_PART_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1431,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    26.192981719970703
+   ]
+  },
+  {
+   "nom": "BURO_BB_STATUS_X_PART_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7397,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    0.5
+   ]
+  },
+  {
+   "nom": "BURO_BB_STATUS_RARE_PART_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7001,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "BURO_BB_STATUS_RARE_PART_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7001,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "BURO_BB_STATUS_RARE_PART_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7001,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "BURO_BB_STATUS_RARE_PART_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1431,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    8.833333969116211
+   ]
+  },
+  {
+   "nom": "BURO_BB_STATUS_RARE_PART_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7397,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    0.4379519820213318
+   ]
+  },
+  {
+   "nom": "BURO_CREDIT_ACTIVE_ACTIVE_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1431,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "BURO_CREDIT_ACTIVE_RARE_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1431,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "BURO_CREDIT_CURRENCY_CURRENCY_1_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1431,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "BURO_CREDIT_TYPE_CAR_LOAN_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1431,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "BURO_CREDIT_TYPE_CONSUMER_CREDIT_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1431,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "BURO_CREDIT_TYPE_CREDIT_CARD_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1431,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "BURO_CREDIT_TYPE_MICROLOAN_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1431,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "BURO_CREDIT_TYPE_MORTGAGE_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1431,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "BURO_CREDIT_TYPE_RARE_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1431,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_COMPTE",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    73.0
+   ]
+  },
+  {
+   "nom": "PREV_AMT_ANNUITY_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0549,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    300425.4375
+   ]
+  },
+  {
+   "nom": "PREV_AMT_ANNUITY_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0549,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    418058.15625
+   ]
+  },
+  {
+   "nom": "PREV_AMT_ANNUITY_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0549,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    300425.4375
+   ]
+  },
+  {
+   "nom": "PREV_AMT_ANNUITY_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    2051102.75
+   ]
+  },
+  {
+   "nom": "PREV_AMT_ANNUITY_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.2621,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    52994424832.0
+   ]
+  },
+  {
+   "nom": "PREV_AMT_APPLICATION_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    4050000.0
+   ]
+  },
+  {
+   "nom": "PREV_AMT_APPLICATION_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    5850000.0
+   ]
+  },
+  {
+   "nom": "PREV_AMT_APPLICATION_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    4050000.0
+   ]
+  },
+  {
+   "nom": "PREV_AMT_APPLICATION_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    37973712.0
+   ]
+  },
+  {
+   "nom": "PREV_AMT_APPLICATION_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.2243,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    8488799961088.0
+   ]
+  },
+  {
+   "nom": "PREV_AMT_DOWN_PAYMENT_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1103,
+   "type": "nombre",
+   "plage_entrainement": [
+    -0.8999999761581421,
+    2025000.0
+   ]
+  },
+  {
+   "nom": "PREV_AMT_DOWN_PAYMENT_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1103,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    3060045.0
+   ]
+  },
+  {
+   "nom": "PREV_AMT_DOWN_PAYMENT_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1103,
+   "type": "nombre",
+   "plage_entrainement": [
+    -0.22499999403953552,
+    2025000.0
+   ]
+  },
+  {
+   "nom": "PREV_AMT_DOWN_PAYMENT_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    -0.44999998807907104,
+    4037849.5
+   ]
+  },
+  {
+   "nom": "PREV_AMT_DOWN_PAYMENT_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.4622,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    4647644299264.0
+   ]
+  },
+  {
+   "nom": "PREV_AMT_GOODS_PRICE_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0567,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    4050000.0
+   ]
+  },
+  {
+   "nom": "PREV_AMT_GOODS_PRICE_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0567,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    4050000.0
+   ]
+  },
+  {
+   "nom": "PREV_HOUR_APPR_PROCESS_START_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    23.0
+   ]
+  },
+  {
+   "nom": "PREV_HOUR_APPR_PROCESS_START_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    23.0
+   ]
+  },
+  {
+   "nom": "PREV_HOUR_APPR_PROCESS_START_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    23.0
+   ]
+  },
+  {
+   "nom": "PREV_HOUR_APPR_PROCESS_START_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.2243,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    180.5
+   ]
+  },
+  {
+   "nom": "PREV_NFLAG_LAST_APPL_IN_DAY_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NFLAG_LAST_APPL_IN_DAY_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_RATE_DOWN_PAYMENT_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1103,
+   "type": "nombre",
+   "plage_entrainement": [
+    -1.4978763829276431e-05,
+    0.9897398948669434
+   ]
+  },
+  {
+   "nom": "PREV_RATE_DOWN_PAYMENT_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1103,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_RATE_DOWN_PAYMENT_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.1103,
+   "type": "nombre",
+   "plage_entrainement": [
+    -7.489381914638216e-06,
+    0.9897398948669434
+   ]
+  },
+  {
+   "nom": "PREV_RATE_DOWN_PAYMENT_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    -1.4978763829276431e-05,
+    4.476351261138916
+   ]
+  },
+  {
+   "nom": "PREV_RATE_DOWN_PAYMENT_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.4622,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    0.44630128145217896
+   ]
+  },
+  {
+   "nom": "PREV_RATE_INTEREST_PRIMARY_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.3321999311447144
+   ]
+  },
+  {
+   "nom": "PREV_RATE_INTEREST_PRIVILEGED_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    2.60200834274292
+   ]
+  },
+  {
+   "nom": "PREV_DAYS_DECISION_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    -2922.0,
+    -2.0
+   ]
+  },
+  {
+   "nom": "PREV_DAYS_DECISION_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    -2922.0,
+    -1.0
+   ]
+  },
+  {
+   "nom": "PREV_DAYS_DECISION_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    -2922.0,
+    -2.0
+   ]
+  },
+  {
+   "nom": "PREV_DAYS_DECISION_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    -83976.0,
+    -2.0
+   ]
+  },
+  {
+   "nom": "PREV_DAYS_DECISION_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.2243,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    4190512.5
+   ]
+  },
+  {
+   "nom": "PREV_SELLERPLACE_AREA_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    -1.0,
+    4000000.0
+   ]
+  },
+  {
+   "nom": "PREV_SELLERPLACE_AREA_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    -1.0,
+    4000000.0
+   ]
+  },
+  {
+   "nom": "PREV_SELLERPLACE_AREA_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    -1.0,
+    4000000.0
+   ]
+  },
+  {
+   "nom": "PREV_CNT_PAYMENT_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0549,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    72.0
+   ]
+  },
+  {
+   "nom": "PREV_CNT_PAYMENT_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0549,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    84.0
+   ]
+  },
+  {
+   "nom": "PREV_CNT_PAYMENT_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0549,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    72.0
+   ]
+  },
+  {
+   "nom": "PREV_CNT_PAYMENT_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1788.0
+   ]
+  },
+  {
+   "nom": "PREV_CNT_PAYMENT_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.2621,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    2592.0
+   ]
+  },
+  {
+   "nom": "PREV_DAYS_FIRST_DRAWING_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0577,
+   "type": "nombre",
+   "plage_entrainement": [
+    -2922.0,
+    365243.0
+   ]
+  },
+  {
+   "nom": "PREV_DAYS_FIRST_DRAWING_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0577,
+   "type": "nombre",
+   "plage_entrainement": [
+    -2922.0,
+    365243.0
+   ]
+  },
+  {
+   "nom": "PREV_DAYS_FIRST_DRAWING_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0577,
+   "type": "nombre",
+   "plage_entrainement": [
+    -2922.0,
+    365243.0
+   ]
+  },
+  {
+   "nom": "PREV_DAYS_FIRST_DRAWING_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    -3505.0,
+    9131075.0
+   ]
+  },
+  {
+   "nom": "PREV_DAYS_FIRST_DUE_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0577,
+   "type": "nombre",
+   "plage_entrainement": [
+    -2892.0,
+    365243.0
+   ]
+  },
+  {
+   "nom": "PREV_DAYS_FIRST_DUE_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0577,
+   "type": "nombre",
+   "plage_entrainement": [
+    -2891.0,
+    365243.0
+   ]
+  },
+  {
+   "nom": "PREV_DAYS_FIRST_DUE_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    -42423.0,
+    1459730.0
+   ]
+  },
+  {
+   "nom": "PREV_DAYS_LAST_DUE_1ST_VERSION_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0577,
+   "type": "nombre",
+   "plage_entrainement": [
+    -2801.0,
+    365243.0
+   ]
+  },
+  {
+   "nom": "PREV_DAYS_LAST_DUE_1ST_VERSION_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0577,
+   "type": "nombre",
+   "plage_entrainement": [
+    -2798.0,
+    365243.0
+   ]
+  },
+  {
+   "nom": "PREV_DAYS_LAST_DUE_1ST_VERSION_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    -35733.0,
+    1461470.0
+   ]
+  },
+  {
+   "nom": "PREV_DAYS_LAST_DUE_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0577,
+   "type": "nombre",
+   "plage_entrainement": [
+    -2889.0,
+    365243.0
+   ]
+  },
+  {
+   "nom": "PREV_DAYS_LAST_DUE_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0577,
+   "type": "nombre",
+   "plage_entrainement": [
+    -2883.0,
+    365243.0
+   ]
+  },
+  {
+   "nom": "PREV_DAYS_LAST_DUE_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0577,
+   "type": "nombre",
+   "plage_entrainement": [
+    -2883.0,
+    365243.0
+   ]
+  },
+  {
+   "nom": "PREV_DAYS_LAST_DUE_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    -32876.0,
+    1825476.0
+   ]
+  },
+  {
+   "nom": "PREV_DAYS_LAST_DUE_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.3166,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    67760586752.0
+   ]
+  },
+  {
+   "nom": "PREV_DAYS_TERMINATION_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0577,
+   "type": "nombre",
+   "plage_entrainement": [
+    -2874.0,
+    365243.0
+   ]
+  },
+  {
+   "nom": "PREV_DAYS_TERMINATION_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0577,
+   "type": "nombre",
+   "plage_entrainement": [
+    -2852.0,
+    365243.0
+   ]
+  },
+  {
+   "nom": "PREV_DAYS_TERMINATION_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0577,
+   "type": "nombre",
+   "plage_entrainement": [
+    -2852.0,
+    365243.0
+   ]
+  },
+  {
+   "nom": "PREV_DAYS_TERMINATION_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    -27477.0,
+    1825617.0
+   ]
+  },
+  {
+   "nom": "PREV_DAYS_TERMINATION_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.3166,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    67717890048.0
+   ]
+  },
+  {
+   "nom": "PREV_NFLAG_INSURED_ON_APPROVAL_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0577,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NFLAG_INSURED_ON_APPROVAL_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0577,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NFLAG_INSURED_ON_APPROVAL_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0577,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NFLAG_INSURED_ON_APPROVAL_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    23.0
+   ]
+  },
+  {
+   "nom": "PREV_NFLAG_INSURED_ON_APPROVAL_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.3166,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    0.5
+   ]
+  },
+  {
+   "nom": "PREV_NAME_CONTRACT_TYPE_CASH_LOANS_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_CONTRACT_TYPE_CONSUMER_LOANS_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_CONTRACT_TYPE_REVOLVING_LOANS_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_WEEKDAY_APPR_PROCESS_START_FRIDAY_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_WEEKDAY_APPR_PROCESS_START_MONDAY_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_WEEKDAY_APPR_PROCESS_START_SATURDAY_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_WEEKDAY_APPR_PROCESS_START_SUNDAY_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_WEEKDAY_APPR_PROCESS_START_THURSDAY_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_WEEKDAY_APPR_PROCESS_START_TUESDAY_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_WEEKDAY_APPR_PROCESS_START_WEDNESDAY_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_FLAG_LAST_APPL_PER_CONTRACT_N_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    0.8888888955116272
+   ]
+  },
+  {
+   "nom": "PREV_NAME_CASH_LOAN_PURPOSE_OTHER_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_CASH_LOAN_PURPOSE_REPAIRS_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_CASH_LOAN_PURPOSE_URGENT_NEEDS_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_CASH_LOAN_PURPOSE_XNA_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_CASH_LOAN_PURPOSE_RARE_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_CONTRACT_STATUS_APPROVED_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_CONTRACT_STATUS_CANCELED_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_CONTRACT_STATUS_REFUSED_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_CONTRACT_STATUS_UNUSED_OFFER_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_PAYMENT_TYPE_CASH_THROUGH_THE_BANK_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_PAYMENT_TYPE_RARE_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_CODE_REJECT_REASON_HC_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_CODE_REJECT_REASON_LIMIT_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_CODE_REJECT_REASON_SCO_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_CODE_REJECT_REASON_SCOFR_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_CODE_REJECT_REASON_XAP_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_CODE_REJECT_REASON_RARE_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_TYPE_SUITE_CHILDREN_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_TYPE_SUITE_FAMILY_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_TYPE_SUITE_OTHER_A_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_TYPE_SUITE_OTHER_B_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_TYPE_SUITE_SPOUSE_PARTNER_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_TYPE_SUITE_UNACCOMPANIED_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_TYPE_SUITE_RARE_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_CLIENT_TYPE_NEW_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_CLIENT_TYPE_REFRESHED_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_CLIENT_TYPE_REPEATER_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_CLIENT_TYPE_RARE_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_GOODS_CATEGORY_AUDIO_VIDEO_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_GOODS_CATEGORY_CLOTHING_AND_ACCESSORIES_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_GOODS_CATEGORY_COMPUTERS_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_GOODS_CATEGORY_CONSTRUCTION_MATERIALS_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_GOODS_CATEGORY_CONSUMER_ELECTRONICS_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_GOODS_CATEGORY_FURNITURE_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_GOODS_CATEGORY_MOBILE_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_GOODS_CATEGORY_PHOTO_CINEMA_EQUIPMENT_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_GOODS_CATEGORY_RARE_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_PORTFOLIO_CARDS_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_PORTFOLIO_CASH_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_PORTFOLIO_XNA_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_PORTFOLIO_RARE_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_PRODUCT_TYPE_XNA_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_PRODUCT_TYPE_WALK_IN_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_PRODUCT_TYPE_X_SELL_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_CHANNEL_TYPE_AP_CASH_LOAN_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_CHANNEL_TYPE_CONTACT_CENTER_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_CHANNEL_TYPE_COUNTRY_WIDE_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_CHANNEL_TYPE_CREDIT_AND_CASH_OFFICES_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_CHANNEL_TYPE_REGIONAL_LOCAL_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_CHANNEL_TYPE_STONE_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_CHANNEL_TYPE_RARE_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_SELLER_INDUSTRY_CLOTHING_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_SELLER_INDUSTRY_CONNECTIVITY_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_SELLER_INDUSTRY_CONSTRUCTION_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_SELLER_INDUSTRY_CONSUMER_ELECTRONICS_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_SELLER_INDUSTRY_FURNITURE_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_SELLER_INDUSTRY_INDUSTRY_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_SELLER_INDUSTRY_XNA_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_SELLER_INDUSTRY_RARE_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_YIELD_GROUP_XNA_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_YIELD_GROUP_HIGH_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_YIELD_GROUP_LOW_ACTION_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_YIELD_GROUP_LOW_NORMAL_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_NAME_YIELD_GROUP_MIDDLE_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_PRODUCT_COMBINATION_CARD_STREET_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_PRODUCT_COMBINATION_CARD_X_SELL_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_PRODUCT_COMBINATION_CASH_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_PRODUCT_COMBINATION_CASH_STREET_HIGH_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_PRODUCT_COMBINATION_CASH_STREET_LOW_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_PRODUCT_COMBINATION_CASH_STREET_MIDDLE_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_PRODUCT_COMBINATION_CASH_X_SELL_HIGH_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_PRODUCT_COMBINATION_CASH_X_SELL_LOW_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_PRODUCT_COMBINATION_CASH_X_SELL_MIDDLE_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_PRODUCT_COMBINATION_POS_HOUSEHOLD_WITH_INTEREST_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_PRODUCT_COMBINATION_POS_HOUSEHOLD_WITHOUT_INTEREST_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_PRODUCT_COMBINATION_POS_INDUSTRY_WITH_INTEREST_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_PRODUCT_COMBINATION_POS_INDUSTRY_WITHOUT_INTEREST_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_PRODUCT_COMBINATION_POS_MOBILE_WITH_INTEREST_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_PRODUCT_COMBINATION_POS_MOBILE_WITHOUT_INTEREST_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_PRODUCT_COMBINATION_POS_OTHER_WITH_INTEREST_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "PREV_PRODUCT_COMBINATION_RARE_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0535,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "POS_COMPTE",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    295.0
+   ]
+  },
+  {
+   "nom": "POS_MONTHS_BALANCE_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0588,
+   "type": "nombre",
+   "plage_entrainement": [
+    -96.0,
+    -1.0
+   ]
+  },
+  {
+   "nom": "POS_MONTHS_BALANCE_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0588,
+   "type": "nombre",
+   "plage_entrainement": [
+    -96.0,
+    -1.0
+   ]
+  },
+  {
+   "nom": "POS_MONTHS_BALANCE_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0588,
+   "type": "nombre",
+   "plage_entrainement": [
+    -14334.0,
+    -1.0
+   ]
+  },
+  {
+   "nom": "POS_MONTHS_BALANCE_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0599,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    4512.5
+   ]
+  },
+  {
+   "nom": "POS_CNT_INSTALMENT_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0588,
+   "type": "nombre",
+   "plage_entrainement": [
+    1.0,
+    72.0
+   ]
+  },
+  {
+   "nom": "POS_CNT_INSTALMENT_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0588,
+   "type": "nombre",
+   "plage_entrainement": [
+    1.0,
+    84.0
+   ]
+  },
+  {
+   "nom": "POS_CNT_INSTALMENT_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0588,
+   "type": "nombre",
+   "plage_entrainement": [
+    1.0,
+    72.0
+   ]
+  },
+  {
+   "nom": "POS_CNT_INSTALMENT_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0588,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    7812.0
+   ]
+  },
+  {
+   "nom": "POS_CNT_INSTALMENT_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.06,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1740.5
+   ]
+  },
+  {
+   "nom": "POS_CNT_INSTALMENT_FUTURE_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0588,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    60.0
+   ]
+  },
+  {
+   "nom": "POS_SK_DPD_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0588,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    4231.0
+   ]
+  },
+  {
+   "nom": "POS_SK_DPD_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0588,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    2622.078369140625
+   ]
+  },
+  {
+   "nom": "POS_SK_DPD_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0599,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    2886338.75
+   ]
+  },
+  {
+   "nom": "POS_SK_DPD_DEF_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0588,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    3373.0
+   ]
+  },
+  {
+   "nom": "POS_NAME_CONTRACT_STATUS_ACTIVE_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0588,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "POS_NAME_CONTRACT_STATUS_COMPLETED_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0588,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "POS_NAME_CONTRACT_STATUS_SIGNED_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0588,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "POS_NAME_CONTRACT_STATUS_RARE_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0588,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "INST_COMPTE",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    372.0
+   ]
+  },
+  {
+   "nom": "INST_NUM_INSTALMENT_VERSION_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0516,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    39.0
+   ]
+  },
+  {
+   "nom": "INST_NUM_INSTALMENT_VERSION_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0516,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    178.0
+   ]
+  },
+  {
+   "nom": "INST_NUM_INSTALMENT_VERSION_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0516,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    39.0
+   ]
+  },
+  {
+   "nom": "INST_NUM_INSTALMENT_VERSION_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0516,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1419.0
+   ]
+  },
+  {
+   "nom": "INST_NUM_INSTALMENT_VERSION_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0539,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    680.614501953125
+   ]
+  },
+  {
+   "nom": "INST_NUM_INSTALMENT_NUMBER_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0516,
+   "type": "nombre",
+   "plage_entrainement": [
+    1.0,
+    67.0
+   ]
+  },
+  {
+   "nom": "INST_NUM_INSTALMENT_NUMBER_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0516,
+   "type": "nombre",
+   "plage_entrainement": [
+    1.0,
+    277.0
+   ]
+  },
+  {
+   "nom": "INST_NUM_INSTALMENT_NUMBER_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0516,
+   "type": "nombre",
+   "plage_entrainement": [
+    1.0,
+    138.1100616455078
+   ]
+  },
+  {
+   "nom": "INST_NUM_INSTALMENT_NUMBER_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0516,
+   "type": "nombre",
+   "plage_entrainement": [
+    1.0,
+    43919.0
+   ]
+  },
+  {
+   "nom": "INST_NUM_INSTALMENT_NUMBER_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0539,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    7549.2666015625
+   ]
+  },
+  {
+   "nom": "INST_DAYS_INSTALMENT_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0516,
+   "type": "nombre",
+   "plage_entrainement": [
+    -2922.0,
+    -3.0
+   ]
+  },
+  {
+   "nom": "INST_DAYS_INSTALMENT_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0516,
+   "type": "nombre",
+   "plage_entrainement": [
+    -2922.0,
+    -1.0
+   ]
+  },
+  {
+   "nom": "INST_DAYS_INSTALMENT_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0516,
+   "type": "nombre",
+   "plage_entrainement": [
+    -2922.0,
+    -3.0
+   ]
+  },
+  {
+   "nom": "INST_DAYS_INSTALMENT_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0516,
+   "type": "nombre",
+   "plage_entrainement": [
+    -598943.0,
+    -3.0
+   ]
+  },
+  {
+   "nom": "INST_DAYS_INSTALMENT_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0539,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    4219512.5
+   ]
+  },
+  {
+   "nom": "INST_AMT_INSTALMENT_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0516,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    2504589.75
+   ]
+  },
+  {
+   "nom": "INST_AMT_INSTALMENT_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0516,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    3771487.75
+   ]
+  },
+  {
+   "nom": "INST_AMT_INSTALMENT_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0516,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    2504589.75
+   ]
+  },
+  {
+   "nom": "INST_AMT_INSTALMENT_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0516,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    23274728.0
+   ]
+  },
+  {
+   "nom": "INST_AMT_INSTALMENT_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0539,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    2436698210304.0
+   ]
+  },
+  {
+   "nom": "INST_AMT_PAYMENT_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.0516,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    2504589.75
+   ]
+  },
+  {
+   "nom": "CC_COMPTE",
+   "obligatoire": true,
+   "taux_manquants_entrainement": 0.0,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    192.0
+   ]
+  },
+  {
+   "nom": "CC_MONTHS_BALANCE_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7174,
+   "type": "nombre",
+   "plage_entrainement": [
+    -5.0,
+    -1.0
+   ]
+  },
+  {
+   "nom": "CC_AMT_BALANCE_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7174,
+   "type": "nombre",
+   "plage_entrainement": [
+    -420250.1875,
+    869873.5625
+   ]
+  },
+  {
+   "nom": "CC_AMT_BALANCE_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7174,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1354829.25
+   ]
+  },
+  {
+   "nom": "CC_AMT_BALANCE_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7174,
+   "type": "nombre",
+   "plage_entrainement": [
+    -2930.232666015625,
+    928686.3125
+   ]
+  },
+  {
+   "nom": "CC_AMT_BALANCE_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7174,
+   "type": "nombre",
+   "plage_entrainement": [
+    -126000.0,
+    29980484.0
+   ]
+  },
+  {
+   "nom": "CC_AMT_BALANCE_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7194,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    343932502016.0
+   ]
+  },
+  {
+   "nom": "CC_AMT_CREDIT_LIMIT_ACTUAL_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7174,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1350000.0
+   ]
+  },
+  {
+   "nom": "CC_AMT_CREDIT_LIMIT_ACTUAL_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7174,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1350000.0
+   ]
+  },
+  {
+   "nom": "CC_AMT_CREDIT_LIMIT_ACTUAL_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7174,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1350000.0
+   ]
+  },
+  {
+   "nom": "CC_AMT_CREDIT_LIMIT_ACTUAL_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7174,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    32850000.0
+   ]
+  },
+  {
+   "nom": "CC_AMT_CREDIT_LIMIT_ACTUAL_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7194,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    463909060608.0
+   ]
+  },
+  {
+   "nom": "CC_AMT_DRAWINGS_ATM_CURRENT_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.8012,
+   "type": "nombre",
+   "plage_entrainement": [
+    -6827.31005859375,
+    904500.0
+   ]
+  },
+  {
+   "nom": "CC_AMT_DRAWINGS_ATM_CURRENT_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.8012,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    2115000.0
+   ]
+  },
+  {
+   "nom": "CC_AMT_DRAWINGS_ATM_CURRENT_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.8012,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    904500.0
+   ]
+  },
+  {
+   "nom": "CC_AMT_DRAWINGS_ATM_CURRENT_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7174,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    8384850.0
+   ]
+  },
+  {
+   "nom": "CC_AMT_DRAWINGS_ATM_CURRENT_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.8026,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    607499976704.0
+   ]
+  },
+  {
+   "nom": "CC_AMT_DRAWINGS_CURRENT_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7174,
+   "type": "nombre",
+   "plage_entrainement": [
+    -6211.6201171875,
+    1125000.0
+   ]
+  },
+  {
+   "nom": "CC_AMT_DRAWINGS_CURRENT_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7174,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    2115000.0
+   ]
+  },
+  {
+   "nom": "CC_AMT_DRAWINGS_CURRENT_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7174,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1125000.0
+   ]
+  },
+  {
+   "nom": "CC_AMT_DRAWINGS_CURRENT_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7174,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    18469300.0
+   ]
+  },
+  {
+   "nom": "CC_AMT_DRAWINGS_CURRENT_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7194,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    607499976704.0
+   ]
+  },
+  {
+   "nom": "CC_AMT_DRAWINGS_OTHER_CURRENT_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.8012,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1529847.0
+   ]
+  },
+  {
+   "nom": "CC_AMT_DRAWINGS_OTHER_CURRENT_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.8012,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    187808.828125
+   ]
+  },
+  {
+   "nom": "CC_AMT_DRAWINGS_OTHER_CURRENT_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7174,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    3192750.0
+   ]
+  },
+  {
+   "nom": "CC_AMT_DRAWINGS_OTHER_CURRENT_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.8026,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    146305056768.0
+   ]
+  },
+  {
+   "nom": "CC_AMT_DRAWINGS_POS_CURRENT_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.8012,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    720177.4375
+   ]
+  },
+  {
+   "nom": "CC_AMT_DRAWINGS_POS_CURRENT_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.8012,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    2060030.125
+   ]
+  },
+  {
+   "nom": "CC_AMT_DRAWINGS_POS_CURRENT_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.8012,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    918645.5
+   ]
+  },
+  {
+   "nom": "CC_AMT_DRAWINGS_POS_CURRENT_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7174,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    18372910.0
+   ]
+  },
+  {
+   "nom": "CC_AMT_DRAWINGS_POS_CURRENT_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.8026,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    231285964800.0
+   ]
+  },
+  {
+   "nom": "CC_AMT_INST_MIN_REGULARITY_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7174,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    34098.390625
+   ]
+  },
+  {
+   "nom": "CC_AMT_INST_MIN_REGULARITY_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7194,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    611920576.0
+   ]
+  },
+  {
+   "nom": "CC_AMT_PAYMENT_CURRENT_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.8014,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1125000.0
+   ]
+  },
+  {
+   "nom": "CC_AMT_PAYMENT_CURRENT_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.8014,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1125000.0
+   ]
+  },
+  {
+   "nom": "CC_AMT_PAYMENT_CURRENT_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7174,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    19347594.0
+   ]
+  },
+  {
+   "nom": "CC_AMT_PAYMENT_TOTAL_CURRENT_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7174,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1125000.0
+   ]
+  },
+  {
+   "nom": "CC_AMT_PAYMENT_TOTAL_CURRENT_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7174,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    4278315.5
+   ]
+  },
+  {
+   "nom": "CC_AMT_PAYMENT_TOTAL_CURRENT_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7174,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1125000.0
+   ]
+  },
+  {
+   "nom": "CC_AMT_PAYMENT_TOTAL_CURRENT_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7194,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    963905388544.0
+   ]
+  },
+  {
+   "nom": "CC_CNT_DRAWINGS_ATM_CURRENT_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.8012,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    35.0
+   ]
+  },
+  {
+   "nom": "CC_CNT_DRAWINGS_ATM_CURRENT_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.8012,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    51.0
+   ]
+  },
+  {
+   "nom": "CC_CNT_DRAWINGS_ATM_CURRENT_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.8012,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    35.0
+   ]
+  },
+  {
+   "nom": "CC_CNT_DRAWINGS_ATM_CURRENT_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7174,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    390.0
+   ]
+  },
+  {
+   "nom": "CC_CNT_DRAWINGS_ATM_CURRENT_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.8026,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    462.25
+   ]
+  },
+  {
+   "nom": "CC_CNT_DRAWINGS_CURRENT_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7174,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    78.0
+   ]
+  },
+  {
+   "nom": "CC_CNT_DRAWINGS_CURRENT_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7174,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    165.0
+   ]
+  },
+  {
+   "nom": "CC_CNT_DRAWINGS_CURRENT_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7174,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    118.25
+   ]
+  },
+  {
+   "nom": "CC_CNT_DRAWINGS_CURRENT_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7174,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    2298.0
+   ]
+  },
+  {
+   "nom": "CC_CNT_DRAWINGS_CURRENT_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7194,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    3528.142822265625
+   ]
+  },
+  {
+   "nom": "CC_CNT_DRAWINGS_OTHER_CURRENT_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.8012,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    12.0
+   ]
+  },
+  {
+   "nom": "CC_CNT_DRAWINGS_OTHER_CURRENT_MEAN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.8012,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    2.0
+   ]
+  },
+  {
+   "nom": "CC_CNT_DRAWINGS_OTHER_CURRENT_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7174,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    38.0
+   ]
+  },
+  {
+   "nom": "CC_CNT_DRAWINGS_OTHER_CURRENT_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.8026,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    12.25
+   ]
+  },
+  {
+   "nom": "CC_CNT_DRAWINGS_POS_CURRENT_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.8012,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    78.0
+   ]
+  },
+  {
+   "nom": "CC_CNT_INSTALMENT_MATURE_CUM_MIN",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7174,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    27.0
+   ]
+  },
+  {
+   "nom": "CC_CNT_INSTALMENT_MATURE_CUM_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7174,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    120.0
+   ]
+  },
+  {
+   "nom": "CC_CNT_INSTALMENT_MATURE_CUM_SUM",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7174,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    8124.0
+   ]
+  },
+  {
+   "nom": "CC_CNT_INSTALMENT_MATURE_CUM_VAR",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7194,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    776.0003051757812
+   ]
+  },
+  {
+   "nom": "CC_SK_DPD_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7174,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    2831.0
+   ]
+  },
+  {
+   "nom": "CC_SK_DPD_DEF_MAX",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7174,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    2800.0
+   ]
+  },
+  {
+   "nom": "CC_NAME_CONTRACT_STATUS_ACTIVE_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7174,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nom": "CC_NAME_CONTRACT_STATUS_RARE_PART",
+   "obligatoire": false,
+   "taux_manquants_entrainement": 0.7174,
+   "type": "nombre",
+   "plage_entrainement": [
+    0.0,
+    1.0
+   ]
+  }
+ ],
+ "exemple": {
+  "NAME_CONTRACT_TYPE": "Cash loans",
+  "CODE_GENDER": "F",
+  "FLAG_OWN_CAR": "N",
+  "FLAG_OWN_REALTY": "Y",
+  "CNT_CHILDREN": 0.0,
+  "AMT_INCOME_TOTAL": 147150.0,
+  "AMT_CREDIT": 513531.0,
+  "AMT_ANNUITY": 24903.0,
+  "NAME_TYPE_SUITE": "Unaccompanied",
+  "NAME_INCOME_TYPE": "Working",
+  "NAME_EDUCATION_TYPE": "Secondary / secondary special",
+  "NAME_FAMILY_STATUS": "Married",
+  "NAME_HOUSING_TYPE": "House / apartment",
+  "REGION_POPULATION_RELATIVE": 0.018850000575184822,
+  "DAYS_BIRTH": -15750.0,
+  "DAYS_EMPLOYED": -1213.0,
+  "DAYS_REGISTRATION": -4504.0,
+  "DAYS_ID_PUBLISH": -3254.0,
+  "OWN_CAR_AGE": 9.0,
+  "FLAG_WORK_PHONE": 0.0,
+  "FLAG_CONT_MOBILE": 1.0,
+  "FLAG_PHONE": 0.0,
+  "FLAG_EMAIL": 0.0,
+  "OCCUPATION_TYPE": "Laborers",
+  "CNT_FAM_MEMBERS": 2.0,
+  "REGION_RATING_CLIENT": 2.0,
+  "REGION_RATING_CLIENT_W_CITY": 2.0,
+  "WEEKDAY_APPR_PROCESS_START": "TUESDAY",
+  "HOUR_APPR_PROCESS_START": 12.0,
+  "REG_REGION_NOT_LIVE_REGION": 0.0,
+  "REG_REGION_NOT_WORK_REGION": 0.0,
+  "LIVE_REGION_NOT_WORK_REGION": 0.0,
+  "REG_CITY_NOT_LIVE_CITY": 0.0,
+  "REG_CITY_NOT_WORK_CITY": 0.0,
+  "LIVE_CITY_NOT_WORK_CITY": 0.0,
+  "ORGANIZATION_TYPE": "Business Entity Type 3",
+  "EXT_SOURCE_1": 0.5059979557991028,
+  "EXT_SOURCE_2": 0.5659614205360413,
+  "EXT_SOURCE_3": 0.5352762341499329,
+  "APARTMENTS_AVG": 0.08760000020265579,
+  "BASEMENTAREA_AVG": 0.0763000026345253,
+  "YEARS_BEGINEXPLUATATION_AVG": 0.9815999865531921,
+  "YEARS_BUILD_AVG": 0.7552000284194946,
+  "COMMONAREA_AVG": 0.0210999995470047,
+  "ELEVATORS_AVG": 0.0,
+  "ENTRANCES_AVG": 0.1378999948501587,
+  "FLOORSMAX_AVG": 0.16670000553131104,
+  "FLOORSMIN_AVG": 0.20829999446868896,
+  "LANDAREA_AVG": 0.04809999838471413,
+  "LIVINGAREA_AVG": 0.07450000196695328,
+  "NONLIVINGAPARTMENTS_AVG": 0.0,
+  "NONLIVINGAREA_AVG": 0.003599999938160181,
+  "FONDKAPREMONT_MODE": "reg oper account",
+  "HOUSETYPE_MODE": "block of flats",
+  "TOTALAREA_MODE": 0.06880000233650208,
+  "WALLSMATERIAL_MODE": "Panel",
+  "EMERGENCYSTATE_MODE": "No",
+  "OBS_30_CNT_SOCIAL_CIRCLE": 0.0,
+  "DEF_30_CNT_SOCIAL_CIRCLE": 0.0,
+  "DEF_60_CNT_SOCIAL_CIRCLE": 0.0,
+  "DAYS_LAST_PHONE_CHANGE": -757.0,
+  "FLAG_DOCUMENT_3": 1.0,
+  "FLAG_DOCUMENT_5": 0.0,
+  "FLAG_DOCUMENT_6": 0.0,
+  "FLAG_DOCUMENT_8": 0.0,
+  "FLAG_DOCUMENT_9": 0.0,
+  "FLAG_DOCUMENT_11": 0.0,
+  "FLAG_DOCUMENT_13": 0.0,
+  "FLAG_DOCUMENT_14": 0.0,
+  "FLAG_DOCUMENT_15": 0.0,
+  "FLAG_DOCUMENT_16": 0.0,
+  "FLAG_DOCUMENT_18": 0.0,
+  "AMT_REQ_CREDIT_BUREAU_HOUR": 0.0,
+  "AMT_REQ_CREDIT_BUREAU_DAY": 0.0,
+  "AMT_REQ_CREDIT_BUREAU_WEEK": 0.0,
+  "AMT_REQ_CREDIT_BUREAU_MON": 0.0,
+  "AMT_REQ_CREDIT_BUREAU_QRT": 0.0,
+  "AMT_REQ_CREDIT_BUREAU_YEAR": 1.0,
+  "BURO_COMPTE": 4.0,
+  "BURO_DAYS_CREDIT_MIN": -1827.0,
+  "BURO_DAYS_CREDIT_MAX": -300.0,
+  "BURO_DAYS_CREDIT_MEAN": -1050.5714111328125,
+  "BURO_DAYS_CREDIT_SUM": -4585.0,
+  "BURO_DAYS_CREDIT_VAR": 385106.5625,
+  "BURO_CREDIT_DAY_OVERDUE_MAX": 0.0,
+  "BURO_CREDIT_DAY_OVERDUE_MEAN": 0.0,
+  "BURO_DAYS_CREDIT_ENDDATE_MIN": -1268.0,
+  "BURO_DAYS_CREDIT_ENDDATE_MAX": 909.0,
+  "BURO_DAYS_CREDIT_ENDDATE_MEAN": -135.57778930664062,
+  "BURO_DAYS_CREDIT_ENDDATE_SUM": -382.0,
+  "BURO_DAYS_CREDIT_ENDDATE_VAR": 1023862.625,
+  "BURO_DAYS_ENDDATE_FACT_MIN": -1452.0,
+  "BURO_DAYS_ENDDATE_FACT_MAX": -345.0,
+  "BURO_DAYS_ENDDATE_FACT_MEAN": -928.4000244140625,
+  "BURO_DAYS_ENDDATE_FACT_SUM": -2296.0,
+  "BURO_DAYS_ENDDATE_FACT_VAR": 296416.34375,
+  "BURO_AMT_CREDIT_MAX_OVERDUE_MIN": 0.0,
+  "BURO_AMT_CREDIT_MAX_OVERDUE_SUM": 0.0,
+  "BURO_AMT_CREDIT_MAX_OVERDUE_VAR": 0.0,
+  "BURO_CNT_CREDIT_PROLONG_MIN": 0.0,
+  "BURO_CNT_CREDIT_PROLONG_MAX": 0.0,
+  "BURO_CNT_CREDIT_PROLONG_MEAN": 0.0,
+  "BURO_CNT_CREDIT_PROLONG_VAR": 0.0,
+  "BURO_AMT_CREDIT_SUM_MIN": 39534.4375,
+  "BURO_AMT_CREDIT_SUM_MAX": 450000.0,
+  "BURO_AMT_CREDIT_SUM_MEAN": 195507.1875,
+  "BURO_AMT_CREDIT_SUM_SUM": 961704.0,
+  "BURO_AMT_CREDIT_SUM_VAR": 33292445696.0,
+  "BURO_AMT_CREDIT_SUM_DEBT_MIN": 0.0,
+  "BURO_AMT_CREDIT_SUM_DEBT_MEAN": 44208.03515625,
+  "BURO_AMT_CREDIT_SUM_DEBT_SUM": 169020.0,
+  "BURO_AMT_CREDIT_SUM_DEBT_VAR": 7468309504.0,
+  "BURO_AMT_CREDIT_SUM_LIMIT_MIN": 0.0,
+  "BURO_AMT_CREDIT_SUM_LIMIT_MEAN": 0.0,
+  "BURO_AMT_CREDIT_SUM_LIMIT_SUM": 0.0,
+  "BURO_AMT_CREDIT_SUM_LIMIT_VAR": 0.0,
+  "BURO_AMT_CREDIT_SUM_OVERDUE_MAX": 0.0,
+  "BURO_AMT_CREDIT_SUM_OVERDUE_MEAN": 0.0,
+  "BURO_AMT_CREDIT_SUM_OVERDUE_VAR": 0.0,
+  "BURO_DAYS_CREDIT_UPDATE_MIN": -1055.0,
+  "BURO_DAYS_CREDIT_UPDATE_MAX": -19.0,
+  "BURO_DAYS_CREDIT_UPDATE_MEAN": -481.8333435058594,
+  "BURO_DAYS_CREDIT_UPDATE_SUM": -2159.0,
+  "BURO_DAYS_CREDIT_UPDATE_VAR": 213442.484375,
+  "BURO_AMT_ANNUITY_MIN": 0.0,
+  "BURO_AMT_ANNUITY_MAX": 12491.1904296875,
+  "BURO_AMT_ANNUITY_SUM": 0.0,
+  "BURO_AMT_ANNUITY_VAR": 19967494.0,
+  "BURO_BB_COMPTE_MIN": 9.0,
+  "BURO_BB_COMPTE_MAX": 41.0,
+  "BURO_BB_COMPTE_MEAN": 24.75,
+  "BURO_BB_COMPTE_SUM": 0.0,
+  "BURO_BB_COMPTE_VAR": 164.57142639160156,
+  "BURO_BB_MONTHS_BALANCE_MAX_MIN": -14.0,
+  "BURO_BB_MONTHS_BALANCE_MAX_MAX": 0.0,
+  "BURO_BB_MONTHS_BALANCE_MAX_MEAN": -4.0,
+  "BURO_BB_MONTHS_BALANCE_MAX_SUM": 0.0,
+  "BURO_BB_MONTHS_BALANCE_MAX_VAR": 78.26667022705078,
+  "BURO_BB_MONTHS_BALANCE_MEAN_MIN": -38.0,
+  "BURO_BB_MONTHS_BALANCE_MEAN_MEAN": -20.0,
+  "BURO_BB_MONTHS_BALANCE_MEAN_VAR": 182.9166717529297,
+  "BURO_BB_MONTHS_BALANCE_SUM_MIN": -1225.0,
+  "BURO_BB_MONTHS_BALANCE_SUM_MAX": -45.0,
+  "BURO_BB_MONTHS_BALANCE_SUM_MEAN": -565.875,
+  "BURO_BB_MONTHS_BALANCE_SUM_VAR": 266887.9375,
+  "BURO_BB_MONTHS_BALANCE_VAR_MIN": 9.166666984558105,
+  "BURO_BB_MONTHS_BALANCE_VAR_VAR": 3526.162841796875,
+  "BURO_BB_STATUS_0_PART_MIN": 0.11538461595773697,
+  "BURO_BB_STATUS_0_PART_MAX": 0.8611111044883728,
+  "BURO_BB_STATUS_0_PART_MEAN": 0.436422735452652,
+  "BURO_BB_STATUS_0_PART_SUM": 0.0,
+  "BURO_BB_STATUS_0_PART_VAR": 0.07047776877880096,
+  "BURO_BB_STATUS_1_PART_MIN": 0.0,
+  "BURO_BB_STATUS_1_PART_MAX": 0.0,
+  "BURO_BB_STATUS_1_PART_MEAN": 0.0,
+  "BURO_BB_STATUS_1_PART_SUM": 0.0,
+  "BURO_BB_STATUS_1_PART_VAR": 0.0,
+  "BURO_BB_STATUS_C_PART_MIN": 0.0,
+  "BURO_BB_STATUS_C_PART_MAX": 0.75,
+  "BURO_BB_STATUS_C_PART_MEAN": 0.30851438641548157,
+  "BURO_BB_STATUS_C_PART_SUM": 0.0,
+  "BURO_BB_STATUS_C_PART_VAR": 0.08747570961713791,
+  "BURO_BB_STATUS_X_PART_MIN": 0.0,
+  "BURO_BB_STATUS_X_PART_MAX": 0.3333333432674408,
+  "BURO_BB_STATUS_X_PART_MEAN": 0.1111111119389534,
+  "BURO_BB_STATUS_X_PART_SUM": 0.0,
+  "BURO_BB_STATUS_X_PART_VAR": 0.02126654051244259,
+  "BURO_BB_STATUS_RARE_PART_MIN": 0.0,
+  "BURO_BB_STATUS_RARE_PART_MAX": 0.0,
+  "BURO_BB_STATUS_RARE_PART_MEAN": 0.0,
+  "BURO_BB_STATUS_RARE_PART_SUM": 0.0,
+  "BURO_BB_STATUS_RARE_PART_VAR": 0.0,
+  "BURO_CREDIT_ACTIVE_ACTIVE_PART": 0.375,
+  "BURO_CREDIT_ACTIVE_RARE_PART": 0.0,
+  "BURO_CREDIT_CURRENCY_CURRENCY_1_PART": 1.0,
+  "BURO_CREDIT_TYPE_CAR_LOAN_PART": 0.0,
+  "BURO_CREDIT_TYPE_CONSUMER_CREDIT_PART": 0.75,
+  "BURO_CREDIT_TYPE_CREDIT_CARD_PART": 0.20000000298023224,
+  "BURO_CREDIT_TYPE_MICROLOAN_PART": 0.0,
+  "BURO_CREDIT_TYPE_MORTGAGE_PART": 0.0,
+  "BURO_CREDIT_TYPE_RARE_PART": 0.0,
+  "PREV_COMPTE": 3.0,
+  "PREV_AMT_ANNUITY_MIN": 5721.97509765625,
+  "PREV_AMT_ANNUITY_MAX": 17907.75,
+  "PREV_AMT_ANNUITY_MEAN": 11984.35546875,
+  "PREV_AMT_ANNUITY_SUM": 36262.80078125,
+  "PREV_AMT_ANNUITY_VAR": 49106944.0,
+  "PREV_AMT_APPLICATION_MIN": 18368.279296875,
+  "PREV_AMT_APPLICATION_MAX": 202500.0,
+  "PREV_AMT_APPLICATION_MEAN": 106002.0,
+  "PREV_AMT_APPLICATION_SUM": 381793.5,
+  "PREV_AMT_APPLICATION_VAR": 9989757952.0,
+  "PREV_AMT_DOWN_PAYMENT_MIN": 0.0,
+  "PREV_AMT_DOWN_PAYMENT_MAX": 5850.0,
+  "PREV_AMT_DOWN_PAYMENT_MEAN": 3375.0,
+  "PREV_AMT_DOWN_PAYMENT_SUM": 6183.0,
+  "PREV_AMT_DOWN_PAYMENT_VAR": 14163474.0,
+  "PREV_AMT_GOODS_PRICE_MIN": 45630.0,
+  "PREV_AMT_GOODS_PRICE_MEAN": 128591.25,
+  "PREV_HOUR_APPR_PROCESS_START_MIN": 10.0,
+  "PREV_HOUR_APPR_PROCESS_START_MAX": 15.0,
+  "PREV_HOUR_APPR_PROCESS_START_MEAN": 12.75,
+  "PREV_HOUR_APPR_PROCESS_START_VAR": 4.5,
+  "PREV_NFLAG_LAST_APPL_IN_DAY_MIN": 1.0,
+  "PREV_NFLAG_LAST_APPL_IN_DAY_MEAN": 1.0,
+  "PREV_RATE_DOWN_PAYMENT_MIN": 0.0,
+  "PREV_RATE_DOWN_PAYMENT_MAX": 0.1052817776799202,
+  "PREV_RATE_DOWN_PAYMENT_MEAN": 0.06631463766098022,
+  "PREV_RATE_DOWN_PAYMENT_SUM": 0.10877855867147446,
+  "PREV_RATE_DOWN_PAYMENT_VAR": 0.0038458416238427162,
+  "PREV_RATE_INTEREST_PRIMARY_SUM": 0.0,
+  "PREV_RATE_INTEREST_PRIVILEGED_SUM": 0.0,
+  "PREV_DAYS_DECISION_MIN": -1503.0,
+  "PREV_DAYS_DECISION_MAX": -299.0,
+  "PREV_DAYS_DECISION_MEAN": -789.0,
+  "PREV_DAYS_DECISION_SUM": -2983.0,
+  "PREV_DAYS_DECISION_VAR": 290074.6875,
+  "PREV_SELLERPLACE_AREA_MIN": -1.0,
+  "PREV_SELLERPLACE_AREA_MAX": 158.0,
+  "PREV_SELLERPLACE_AREA_MEAN": 79.0,
+  "PREV_CNT_PAYMENT_MIN": 6.0,
+  "PREV_CNT_PAYMENT_MAX": 18.0,
+  "PREV_CNT_PAYMENT_MEAN": 12.0,
+  "PREV_CNT_PAYMENT_SUM": 36.0,
+  "PREV_CNT_PAYMENT_VAR": 70.33332824707031,
+  "PREV_DAYS_FIRST_DRAWING_MIN": 365243.0,
+  "PREV_DAYS_FIRST_DRAWING_MAX": 365243.0,
+  "PREV_DAYS_FIRST_DRAWING_MEAN": 365243.0,
+  "PREV_DAYS_FIRST_DRAWING_SUM": 730486.0,
+  "PREV_DAYS_FIRST_DUE_MIN": -1451.0,
+  "PREV_DAYS_FIRST_DUE_MEAN": -831.0,
+  "PREV_DAYS_FIRST_DUE_SUM": -1824.0,
+  "PREV_DAYS_LAST_DUE_1ST_VERSION_MIN": -1089.0,
+  "PREV_DAYS_LAST_DUE_1ST_VERSION_MEAN": -208.0,
+  "PREV_DAYS_LAST_DUE_1ST_VERSION_SUM": -314.0,
+  "PREV_DAYS_LAST_DUE_MIN": -1149.0,
+  "PREV_DAYS_LAST_DUE_MAX": -18.0,
+  "PREV_DAYS_LAST_DUE_MEAN": -53.0,
+  "PREV_DAYS_LAST_DUE_SUM": -46.0,
+  "PREV_DAYS_LAST_DUE_VAR": 26722639872.0,
+  "PREV_DAYS_TERMINATION_MIN": -1113.0,
+  "PREV_DAYS_TERMINATION_MAX": 365243.0,
+  "PREV_DAYS_TERMINATION_MEAN": 51053.7890625,
+  "PREV_DAYS_TERMINATION_SUM": 357587.0,
+  "PREV_DAYS_TERMINATION_VAR": 26860328960.0,
+  "PREV_NFLAG_INSURED_ON_APPROVAL_MIN": 0.0,
+  "PREV_NFLAG_INSURED_ON_APPROVAL_MAX": 1.0,
+  "PREV_NFLAG_INSURED_ON_APPROVAL_MEAN": 0.20000000298023224,
+  "PREV_NFLAG_INSURED_ON_APPROVAL_SUM": 1.0,
+  "PREV_NFLAG_INSURED_ON_APPROVAL_VAR": 0.2499999850988388,
+  "PREV_NAME_CONTRACT_TYPE_CASH_LOANS_PART": 0.25,
+  "PREV_NAME_CONTRACT_TYPE_CONSUMER_LOANS_PART": 0.5,
+  "PREV_NAME_CONTRACT_TYPE_REVOLVING_LOANS_PART": 0.0,
+  "PREV_WEEKDAY_APPR_PROCESS_START_FRIDAY_PART": 0.0,
+  "PREV_WEEKDAY_APPR_PROCESS_START_MONDAY_PART": 0.0,
+  "PREV_WEEKDAY_APPR_PROCESS_START_SATURDAY_PART": 0.0,
+  "PREV_WEEKDAY_APPR_PROCESS_START_SUNDAY_PART": 0.0,
+  "PREV_WEEKDAY_APPR_PROCESS_START_THURSDAY_PART": 0.0,
+  "PREV_WEEKDAY_APPR_PROCESS_START_TUESDAY_PART": 0.0,
+  "PREV_WEEKDAY_APPR_PROCESS_START_WEDNESDAY_PART": 0.0,
+  "PREV_FLAG_LAST_APPL_PER_CONTRACT_N_PART": 0.0,
+  "PREV_NAME_CASH_LOAN_PURPOSE_OTHER_PART": 0.0,
+  "PREV_NAME_CASH_LOAN_PURPOSE_REPAIRS_PART": 0.0,
+  "PREV_NAME_CASH_LOAN_PURPOSE_URGENT_NEEDS_PART": 0.0,
+  "PREV_NAME_CASH_LOAN_PURPOSE_XNA_PART": 0.25,
+  "PREV_NAME_CASH_LOAN_PURPOSE_RARE_PART": 0.0,
+  "PREV_NAME_CONTRACT_STATUS_APPROVED_PART": 0.800000011920929,
+  "PREV_NAME_CONTRACT_STATUS_CANCELED_PART": 0.0,
+  "PREV_NAME_CONTRACT_STATUS_REFUSED_PART": 0.0,
+  "PREV_NAME_CONTRACT_STATUS_UNUSED_OFFER_PART": 0.0,
+  "PREV_NAME_PAYMENT_TYPE_CASH_THROUGH_THE_BANK_PART": 0.699999988079071,
+  "PREV_NAME_PAYMENT_TYPE_RARE_PART": 0.0,
+  "PREV_CODE_REJECT_REASON_HC_PART": 0.0,
+  "PREV_CODE_REJECT_REASON_LIMIT_PART": 0.0,
+  "PREV_CODE_REJECT_REASON_SCO_PART": 0.0,
+  "PREV_CODE_REJECT_REASON_SCOFR_PART": 0.0,
+  "PREV_CODE_REJECT_REASON_XAP_PART": 1.0,
+  "PREV_CODE_REJECT_REASON_RARE_PART": 0.0,
+  "PREV_NAME_TYPE_SUITE_CHILDREN_PART": 0.0,
+  "PREV_NAME_TYPE_SUITE_FAMILY_PART": 0.0,
+  "PREV_NAME_TYPE_SUITE_OTHER_A_PART": 0.0,
+  "PREV_NAME_TYPE_SUITE_OTHER_B_PART": 0.0,
+  "PREV_NAME_TYPE_SUITE_SPOUSE_PARTNER_PART": 0.0,
+  "PREV_NAME_TYPE_SUITE_UNACCOMPANIED_PART": 0.25,
+  "PREV_NAME_TYPE_SUITE_RARE_PART": 0.0,
+  "PREV_NAME_CLIENT_TYPE_NEW_PART": 0.25,
+  "PREV_NAME_CLIENT_TYPE_REFRESHED_PART": 0.0,
+  "PREV_NAME_CLIENT_TYPE_REPEATER_PART": 0.6666666865348816,
+  "PREV_NAME_CLIENT_TYPE_RARE_PART": 0.0,
+  "PREV_NAME_GOODS_CATEGORY_AUDIO_VIDEO_PART": 0.0,
+  "PREV_NAME_GOODS_CATEGORY_CLOTHING_AND_ACCESSORIES_PART": 0.0,
+  "PREV_NAME_GOODS_CATEGORY_COMPUTERS_PART": 0.0,
+  "PREV_NAME_GOODS_CATEGORY_CONSTRUCTION_MATERIALS_PART": 0.0,
+  "PREV_NAME_GOODS_CATEGORY_CONSUMER_ELECTRONICS_PART": 0.0,
+  "PREV_NAME_GOODS_CATEGORY_FURNITURE_PART": 0.0,
+  "PREV_NAME_GOODS_CATEGORY_MOBILE_PART": 0.0,
+  "PREV_NAME_GOODS_CATEGORY_PHOTO_CINEMA_EQUIPMENT_PART": 0.0,
+  "PREV_NAME_GOODS_CATEGORY_RARE_PART": 0.0,
+  "PREV_NAME_PORTFOLIO_CARDS_PART": 0.0,
+  "PREV_NAME_PORTFOLIO_CASH_PART": 0.1111111119389534,
+  "PREV_NAME_PORTFOLIO_XNA_PART": 0.0,
+  "PREV_NAME_PORTFOLIO_RARE_PART": 0.0,
+  "PREV_NAME_PRODUCT_TYPE_XNA_PART": 0.75,
+  "PREV_NAME_PRODUCT_TYPE_WALK_IN_PART": 0.0,
+  "PREV_NAME_PRODUCT_TYPE_X_SELL_PART": 0.125,
+  "PREV_CHANNEL_TYPE_AP_CASH_LOAN_PART": 0.0,
+  "PREV_CHANNEL_TYPE_CONTACT_CENTER_PART": 0.0,
+  "PREV_CHANNEL_TYPE_COUNTRY_WIDE_PART": 0.2857142984867096,
+  "PREV_CHANNEL_TYPE_CREDIT_AND_CASH_OFFICES_PART": 0.1818181872367859,
+  "PREV_CHANNEL_TYPE_REGIONAL_LOCAL_PART": 0.0,
+  "PREV_CHANNEL_TYPE_STONE_PART": 0.0,
+  "PREV_CHANNEL_TYPE_RARE_PART": 0.0,
+  "PREV_NAME_SELLER_INDUSTRY_CLOTHING_PART": 0.0,
+  "PREV_NAME_SELLER_INDUSTRY_CONNECTIVITY_PART": 0.0,
+  "PREV_NAME_SELLER_INDUSTRY_CONSTRUCTION_PART": 0.0,
+  "PREV_NAME_SELLER_INDUSTRY_CONSUMER_ELECTRONICS_PART": 0.20000000298023224,
+  "PREV_NAME_SELLER_INDUSTRY_FURNITURE_PART": 0.0,
+  "PREV_NAME_SELLER_INDUSTRY_INDUSTRY_PART": 0.0,
+  "PREV_NAME_SELLER_INDUSTRY_XNA_PART": 0.3333333432674408,
+  "PREV_NAME_SELLER_INDUSTRY_RARE_PART": 0.0,
+  "PREV_NAME_YIELD_GROUP_XNA_PART": 0.20000000298023224,
+  "PREV_NAME_YIELD_GROUP_HIGH_PART": 0.1428571492433548,
+  "PREV_NAME_YIELD_GROUP_LOW_ACTION_PART": 0.0,
+  "PREV_NAME_YIELD_GROUP_LOW_NORMAL_PART": 0.1111111119389534,
+  "PREV_NAME_YIELD_GROUP_MIDDLE_PART": 0.1818181872367859,
+  "PREV_PRODUCT_COMBINATION_CARD_STREET_PART": 0.0,
+  "PREV_PRODUCT_COMBINATION_CARD_X_SELL_PART": 0.0,
+  "PREV_PRODUCT_COMBINATION_CASH_PART": 0.0,
+  "PREV_PRODUCT_COMBINATION_CASH_STREET_HIGH_PART": 0.0,
+  "PREV_PRODUCT_COMBINATION_CASH_STREET_LOW_PART": 0.0,
+  "PREV_PRODUCT_COMBINATION_CASH_STREET_MIDDLE_PART": 0.0,
+  "PREV_PRODUCT_COMBINATION_CASH_X_SELL_HIGH_PART": 0.0,
+  "PREV_PRODUCT_COMBINATION_CASH_X_SELL_LOW_PART": 0.0,
+  "PREV_PRODUCT_COMBINATION_CASH_X_SELL_MIDDLE_PART": 0.0,
+  "PREV_PRODUCT_COMBINATION_POS_HOUSEHOLD_WITH_INTEREST_PART": 0.0,
+  "PREV_PRODUCT_COMBINATION_POS_HOUSEHOLD_WITHOUT_INTEREST_PART": 0.0,
+  "PREV_PRODUCT_COMBINATION_POS_INDUSTRY_WITH_INTEREST_PART": 0.0,
+  "PREV_PRODUCT_COMBINATION_POS_INDUSTRY_WITHOUT_INTEREST_PART": 0.0,
+  "PREV_PRODUCT_COMBINATION_POS_MOBILE_WITH_INTEREST_PART": 0.0,
+  "PREV_PRODUCT_COMBINATION_POS_MOBILE_WITHOUT_INTEREST_PART": 0.0,
+  "PREV_PRODUCT_COMBINATION_POS_OTHER_WITH_INTEREST_PART": 0.0,
+  "PREV_PRODUCT_COMBINATION_RARE_PART": 0.0,
+  "POS_COMPTE": 21.0,
+  "POS_MONTHS_BALANCE_MAX": -4.0,
+  "POS_MONTHS_BALANCE_MEAN": -28.594173431396484,
+  "POS_MONTHS_BALANCE_SUM": -687.0,
+  "POS_MONTHS_BALANCE_VAR": 111.89205169677734,
+  "POS_CNT_INSTALMENT_MIN": 6.0,
+  "POS_CNT_INSTALMENT_MAX": 12.0,
+  "POS_CNT_INSTALMENT_MEAN": 12.0,
+  "POS_CNT_INSTALMENT_SUM": 288.0,
+  "POS_CNT_INSTALMENT_VAR": 7.934870719909668,
+  "POS_CNT_INSTALMENT_FUTURE_MIN": 0.0,
+  "POS_SK_DPD_MAX": 0.0,
+  "POS_SK_DPD_MEAN": 0.0,
+  "POS_SK_DPD_VAR": 0.0,
+  "POS_SK_DPD_DEF_MAX": 0.0,
+  "POS_NAME_CONTRACT_STATUS_ACTIVE_PART": 0.9166666865348816,
+  "POS_NAME_CONTRACT_STATUS_COMPLETED_PART": 0.07692307978868484,
+  "POS_NAME_CONTRACT_STATUS_SIGNED_PART": 0.0,
+  "POS_NAME_CONTRACT_STATUS_RARE_PART": 0.0,
+  "INST_COMPTE": 23.0,
+  "INST_NUM_INSTALMENT_VERSION_MIN": 1.0,
+  "INST_NUM_INSTALMENT_VERSION_MAX": 2.0,
+  "INST_NUM_INSTALMENT_VERSION_MEAN": 1.017241358757019,
+  "INST_NUM_INSTALMENT_VERSION_SUM": 23.0,
+  "INST_NUM_INSTALMENT_VERSION_VAR": 0.07657656818628311,
+  "INST_NUM_INSTALMENT_NUMBER_MIN": 1.0,
+  "INST_NUM_INSTALMENT_NUMBER_MAX": 12.0,
+  "INST_NUM_INSTALMENT_NUMBER_MEAN": 6.045454502105713,
+  "INST_NUM_INSTALMENT_NUMBER_SUM": 155.0,
+  "INST_NUM_INSTALMENT_NUMBER_VAR": 12.256917953491211,
+  "INST_DAYS_INSTALMENT_MIN": -1539.0,
+  "INST_DAYS_INSTALMENT_MAX": -49.0,
+  "INST_DAYS_INSTALMENT_MEAN": -795.9534912109375,
+  "INST_DAYS_INSTALMENT_SUM": -20852.0,
+  "INST_DAYS_INSTALMENT_VAR": 114224.40625,
+  "INST_AMT_INSTALMENT_MIN": 4845.240234375,
+  "INST_AMT_INSTALMENT_MAX": 35341.921875,
+  "INST_AMT_INSTALMENT_MEAN": 12572.65234375,
+  "INST_AMT_INSTALMENT_SUM": 328372.15625,
+  "INST_AMT_INSTALMENT_VAR": 59911224.0,
+  "INST_AMT_PAYMENT_MIN": 2314.800048828125,
+  "CC_COMPTE": 0.0,
+  "CC_MONTHS_BALANCE_MAX": -1.0,
+  "CC_AMT_BALANCE_MIN": 0.0,
+  "CC_AMT_BALANCE_MAX": 97424.328125,
+  "CC_AMT_BALANCE_MEAN": 26793.60546875,
+  "CC_AMT_BALANCE_SUM": 738575.3125,
+  "CC_AMT_BALANCE_VAR": 806161152.0,
+  "CC_AMT_CREDIT_LIMIT_ACTUAL_MIN": 45000.0,
+  "CC_AMT_CREDIT_LIMIT_ACTUAL_MAX": 180000.0,
+  "CC_AMT_CREDIT_LIMIT_ACTUAL_MEAN": 149727.265625,
+  "CC_AMT_CREDIT_LIMIT_ACTUAL_SUM": 3960000.0,
+  "CC_AMT_CREDIT_LIMIT_ACTUAL_VAR": 472500000.0,
+  "CC_AMT_DRAWINGS_ATM_CURRENT_MIN": 0.0,
+  "CC_AMT_DRAWINGS_ATM_CURRENT_MAX": 90000.0,
+  "CC_AMT_DRAWINGS_ATM_CURRENT_MEAN": 4560.81103515625,
+  "CC_AMT_DRAWINGS_ATM_CURRENT_SUM": 67500.0,
+  "CC_AMT_DRAWINGS_ATM_CURRENT_VAR": 265492368.0,
+  "CC_AMT_DRAWINGS_CURRENT_MIN": 0.0,
+  "CC_AMT_DRAWINGS_CURRENT_MAX": 69611.3125,
+  "CC_AMT_DRAWINGS_CURRENT_MEAN": 3473.671875,
+  "CC_AMT_DRAWINGS_CURRENT_SUM": 146978.5,
+  "CC_AMT_DRAWINGS_CURRENT_VAR": 200953136.0,
+  "CC_AMT_DRAWINGS_OTHER_CURRENT_MAX": 0.0,
+  "CC_AMT_DRAWINGS_OTHER_CURRENT_MEAN": 0.0,
+  "CC_AMT_DRAWINGS_OTHER_CURRENT_SUM": 0.0,
+  "CC_AMT_DRAWINGS_OTHER_CURRENT_VAR": 0.0,
+  "CC_AMT_DRAWINGS_POS_CURRENT_MIN": 0.0,
+  "CC_AMT_DRAWINGS_POS_CURRENT_MAX": 6560.3251953125,
+  "CC_AMT_DRAWINGS_POS_CURRENT_MEAN": 309.375,
+  "CC_AMT_DRAWINGS_POS_CURRENT_SUM": 0.0,
+  "CC_AMT_DRAWINGS_POS_CURRENT_VAR": 2037711.0,
+  "CC_AMT_INST_MIN_REGULARITY_MIN": 0.0,
+  "CC_AMT_INST_MIN_REGULARITY_VAR": 3082018.5,
+  "CC_AMT_PAYMENT_CURRENT_MIN": 0.0,
+  "CC_AMT_PAYMENT_CURRENT_MEAN": 9808.736328125,
+  "CC_AMT_PAYMENT_CURRENT_SUM": 145804.5,
+  "CC_AMT_PAYMENT_TOTAL_CURRENT_MIN": 0.0,
+  "CC_AMT_PAYMENT_TOTAL_CURRENT_MAX": 24355.7109375,
+  "CC_AMT_PAYMENT_TOTAL_CURRENT_MEAN": 4093.971923828125,
+  "CC_AMT_PAYMENT_TOTAL_CURRENT_VAR": 36799044.0,
+  "CC_CNT_DRAWINGS_ATM_CURRENT_MIN": 0.0,
+  "CC_CNT_DRAWINGS_ATM_CURRENT_MAX": 3.0,
+  "CC_CNT_DRAWINGS_ATM_CURRENT_MEAN": 0.2708333432674408,
+  "CC_CNT_DRAWINGS_ATM_CURRENT_SUM": 3.0,
+  "CC_CNT_DRAWINGS_ATM_CURRENT_VAR": 0.5535714030265808,
+  "CC_CNT_DRAWINGS_CURRENT_MIN": 0.0,
+  "CC_CNT_DRAWINGS_CURRENT_MAX": 3.0,
+  "CC_CNT_DRAWINGS_CURRENT_MEAN": 0.21621622145175934,
+  "CC_CNT_DRAWINGS_CURRENT_SUM": 9.0,
+  "CC_CNT_DRAWINGS_CURRENT_VAR": 0.49429818987846375,
+  "CC_CNT_DRAWINGS_OTHER_CURRENT_MAX": 0.0,
+  "CC_CNT_DRAWINGS_OTHER_CURRENT_MEAN": 0.0,
+  "CC_CNT_DRAWINGS_OTHER_CURRENT_SUM": 0.0,
+  "CC_CNT_DRAWINGS_OTHER_CURRENT_VAR": 0.0,
+  "CC_CNT_DRAWINGS_POS_CURRENT_MIN": 0.0,
+  "CC_CNT_INSTALMENT_MATURE_CUM_MIN": 0.0,
+  "CC_CNT_INSTALMENT_MATURE_CUM_MAX": 8.0,
+  "CC_CNT_INSTALMENT_MATURE_CUM_SUM": 51.0,
+  "CC_CNT_INSTALMENT_MATURE_CUM_VAR": 6.0,
+  "CC_SK_DPD_MAX": 0.0,
+  "CC_SK_DPD_DEF_MAX": 0.0,
+  "CC_NAME_CONTRACT_STATUS_ACTIVE_PART": 1.0,
+  "CC_NAME_CONTRACT_STATUS_RARE_PART": 0.0
+ },
+ "score_exemple": 0.07044728344324497
+}

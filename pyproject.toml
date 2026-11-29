@@ -14,10 +14,14 @@ dependencies = [
     "pandas>=2.2.0",
     "numpy>=1.26.0",
     "pyarrow>=17.0.0",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "pydantic-settings>=2.6",
 ]
 
 [dependency-groups]
 dev = [
+    "httpx2>=2.16.2",
     "pytest>=8.3.0",
     "ruff>=0.6.0",
 ]
@@ -27,6 +31,7 @@ package = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 addopts = "-q"
 
 [tool.ruff]
