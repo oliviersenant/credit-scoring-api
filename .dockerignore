@@ -1,0 +1,38 @@
+# Seuls le code de l'API (app/, scoring/) et les artefacts du modèle entrent dans l'image.
+
+# Données Home Credit : jamais dans l'image (licence), montées en volume au lancement
+data
+*.parquet
+*.csv
+
+# Secrets : la clé arrive au lancement (env_file), jamais dans l'image
+.env
+*.env
+*.pem
+*.key
+
+# Environnement et caches
+.git
+.github
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+.ipynb_checkpoints
+
+# Inutile pour servir l'API
+tests
+notebooks
+docs
+scripts
+monitoring
+deploy
+*.md
+
+# Fichiers de construction
+Dockerfile
+docker-compose*.yml
+.dockerignore
+.gitignore
+.env.example

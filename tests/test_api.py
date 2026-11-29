@@ -231,6 +231,16 @@ def test_identifiants_en_double_refuses():
         RegistreClients(pd.DataFrame({"SK_ID_CURR": [1, 1], "AMT_CREDIT": [1.0, 2.0]}))
 
 
+def test_fichier_clients_introuvable_l_api_demarre(modele, entetes, tmp_path):
+    from scoring.config import Reglages
+    from tests.conftest import CLE
+
+    reglages = Reglages(api_key=CLE, clients_path=tmp_path / "absent.parquet", _env_file=None)
+    with TestClient(create_app(reglages, modele)) as c:
+        assert c.get("/health").json()["clients_connus"] is None
+        assert c.get(f"/predict/{CLIENT_NORMAL}", headers=entetes).status_code == 503
+
+
 def test_sans_fichier_clients_503(reglages, modele, entetes):
     with TestClient(create_app(reglages, modele)) as c:
         assert c.get(f"/predict/{CLIENT_NORMAL}", headers=entetes).status_code == 503
