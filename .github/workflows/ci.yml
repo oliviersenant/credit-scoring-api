@@ -1,0 +1,87 @@
+# CI/CD : lint et tests, puis image Docker.
+#
+# - Sur une PR : ruff, pytest, et construction de l'image (le Dockerfile est testé avant le merge).
+# - Sur main : en plus, l'image est publiée sur GHCR, étiquetée par le SHA du commit.
+#
+# Le job « Lint & tests » est le check obligatoire de la protection de main : aucun merge sans
+# qu'il soit vert. Chaque job dépend du précédent (needs) : on ne publie jamais une image dont
+# le code n'a pas passé les tests.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Deux pushs rapprochés sur la même branche : le second annule le premier, encore en cours.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  IMAGE: ghcr.io/${{ github.repository }}
+
+jobs:
+  test:
+    name: Lint & tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Installer uv (avec cache des dépendances)
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.11.20"
+          enable-cache: true
+
+      - name: Installer l'environnement (verrouillé sur uv.lock)
+        run: uv sync --locked
+
+      - name: Lint (ruff)
+        run: uv run ruff check . && uv run ruff format --check .
+
+      # Sans données Home Credit : le test d'équivalence sur clients réels est ignoré, le score
+      # de référence synthétique du contrat tourne.
+      - name: Tests (pytest)
+        run: uv run pytest
+
+  image:
+    name: Image Docker
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write # publier sur GHCR avec le GITHUB_TOKEN, sans autre secret
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Connexion à GHCR
+        if: github.event_name == 'push'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # Étiquette = SHA du commit : chaque image déployée renvoie à un commit précis, et revenir
+      # en arrière revient à redéployer l'étiquette précédente.
+      - name: Construire (et publier sur main)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: ${{ github.event_name == 'push' }}
+          build-args: GIT_SHA=${{ github.sha }}
+          tags: |
+            ${{ env.IMAGE }}:${{ github.sha }}
+            ${{ env.IMAGE }}:main
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

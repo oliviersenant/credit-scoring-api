@@ -11,6 +11,7 @@ Lancement : `uvicorn --factory app.main:create_app` (variable `API_KEY` obligato
 Les tests injectent leurs propres réglages ; le modèle reste le vrai (3 Mo, chargé en ~30 ms).
 """
 
+import logging
 import time
 import uuid
 from collections.abc import AsyncIterator
@@ -27,6 +28,8 @@ from app.security import verifier_cle_api
 from scoring.clients import RegistreClients
 from scoring.config import Reglages
 from scoring.model import ModeleScoring
+
+journal = logging.getLogger("uvicorn.error")
 
 DESCRIPTION = """
 Rend la **probabilité de défaut** d'un demandeur de crédit et la **décision** qui en découle.
@@ -55,8 +58,14 @@ def create_app(
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         app.state.clients = clients
-        if clients is None and reglages.clients_path is not None:
-            app.state.clients = RegistreClients.charger(reglages.clients_path, variables)
+        chemin = reglages.clients_path
+        if clients is None and chemin is not None:
+            if chemin.is_file():
+                app.state.clients = RegistreClients.charger(chemin, variables)
+            else:
+                # Le fichier clients sert à la démo : son absence ne doit pas couper le scoring.
+                # Elle se voit dans /health (clients_connus = null) et GET /predict/{id} → 503.
+                journal.warning("fichier clients introuvable : %s", chemin)
         yield
 
     app = FastAPI(

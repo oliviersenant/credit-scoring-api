@@ -1,0 +1,24 @@
+# Lance l'API localement dans son conteneur.
+#
+#   cp .env.example .env                       # puis choisir API_KEY
+#   docker compose up --build                  # http://localhost:8000/docs (API_PORT pour changer)
+#
+# Le fichier clients (GET /predict/{sk_id_curr}) est monté en lecture seule depuis CLIENTS_DIR,
+# qui doit contenir features_test.parquet (par défaut ./data, ignoré par git). Sans lui, l'API
+# démarre quand même et cette route répond 503.
+
+services:
+  api:
+    build:
+      context: .
+      args:
+        GIT_SHA: ${GIT_SHA:-local}
+    image: credit-scoring-api:local
+    env_file: .env
+    environment:
+      CLIENTS_PATH: /data/features_test.parquet
+    volumes:
+      - ${CLIENTS_DIR:-./data}:/data:ro
+    ports:
+      - "${API_PORT:-8000}:8000"
+    restart: unless-stopped
