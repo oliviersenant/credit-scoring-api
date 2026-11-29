@@ -1,0 +1,29 @@
+# Site scoring.senant.dev sur le VPS, copié (en root) dans /etc/caddy/sites/scoring.caddy, puis
+# `caddy validate --config /etc/caddy/Caddyfile && systemctl reload caddy`.
+#
+# Caddy est la seule porte d'entrée publique : il termine le HTTPS (certificat Let's Encrypt
+# automatique, DNS wildcard *.senant.dev) et relaie vers l'API, qui n'écoute que sur
+# 127.0.0.1:8010. Le snippet `securite` (en-têtes, compression) est défini dans le Caddyfile.
+
+scoring.senant.dev {
+	import securite
+
+	# Un dossier complet fait ~18 Ko en JSON : au-delà de 64 Ko, refus (413) avant d'atteindre
+	# l'API, qui n'aura jamais à lire un corps énorme.
+	request_body {
+		max_size 64KB
+	}
+
+	reverse_proxy 127.0.0.1:8010 {
+		# L'API ne répond pas : 502 rapide plutôt qu'une attente longue.
+		health_uri /health
+		health_interval 30s
+	}
+
+	log {
+		output file /var/log/caddy/scoring.log {
+			roll_size 10MiB
+			roll_keep 5
+		}
+	}
+}

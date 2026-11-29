@@ -118,6 +118,7 @@ def create_app(
         return HealthResponse(
             status="ok",
             model_version=modele.version,
+            commit=reglages.git_sha,
             clients_connus=len(registre) if registre is not None else None,
         )
 

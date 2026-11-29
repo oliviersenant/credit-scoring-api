@@ -23,7 +23,12 @@ def champs_en_erreur(reponse) -> set[str]:
 def test_health_public(client):
     r = client.get("/health")
     assert r.status_code == 200
-    assert r.json() == {"status": "ok", "model_version": "credit-scoring-v3", "clients_connus": 3}
+    assert r.json() == {
+        "status": "ok",
+        "model_version": "credit-scoring-v3",
+        "commit": "inconnu",
+        "clients_connus": 3,
+    }
 
 
 def test_fiche_du_modele(client, modele):
