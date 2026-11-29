@@ -80,8 +80,9 @@ def exporter(tracking_uri: str, sortie: Path) -> dict:
         raise RuntimeError(f"la version {version.version} n'a pas de tag « {TAG_SEUIL} »")
 
     with tempfile.TemporaryDirectory() as tmp:
-        local = Path(mlflow.artifacts.download_artifacts(
-            artifact_uri=f"models:/{NOM}@{ALIAS}", dst_path=tmp))
+        local = Path(
+            mlflow.artifacts.download_artifacts(artifact_uri=f"models:/{NOM}@{ALIAS}", dst_path=tmp)
+        )
         mlmodel = yaml.safe_load((local / "MLmodel").read_text())
         fichier = local / mlmodel["flavors"]["sklearn"]["pickled_model"]
         sortie.mkdir(parents=True, exist_ok=True)
@@ -142,9 +143,11 @@ def main() -> None:
     parser.add_argument("--sortie", type=Path, default=RACINE / "artefacts")
     args = parser.parse_args()
     m = exporter(args.tracking_uri, args.sortie)
-    print(f"{m['nom']} v{m['version']} exporté · seuil {m['seuil_decision']} · "
-          f"{len(m['entrees'])} entrées · {m['fichier']['octets'] / 1e6:.1f} Mo · "
-          f"sha256 {m['fichier']['sha256'][:12]}…")
+    print(
+        f"{m['nom']} v{m['version']} exporté · seuil {m['seuil_decision']} · "
+        f"{len(m['entrees'])} entrées · {m['fichier']['octets'] / 1e6:.1f} Mo · "
+        f"sha256 {m['fichier']['sha256'][:12]}…"
+    )
 
 
 if __name__ == "__main__":
