@@ -33,6 +33,20 @@ jobs:
     name: Lint & tests
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # PostgreSQL jetable pour les tests du stockage (schéma de production, droits, contraintes).
+    # Même version que la production.
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 15
     steps:
       - uses: actions/checkout@v4
 
@@ -49,9 +63,11 @@ jobs:
         run: uv run ruff check . && uv run ruff format --check .
 
       # Sans données Home Credit : le test d'équivalence sur clients réels est ignoré, le score
-      # de référence synthétique du contrat tourne.
+      # de référence synthétique du contrat tourne. Les tests du stockage, eux, tournent ici.
       - name: Tests (pytest)
-        run: uv run pytest
+        env:
+          TEST_DATABASE_URL: postgresql://postgres:test@localhost:5432/postgres
+        run: uv run pytest -rs
 
   image:
     name: Image Docker

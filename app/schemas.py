@@ -20,6 +20,9 @@ class HealthResponse(BaseModel):
     model_version: str
     commit: str = Field(description="Commit du code servi")
     clients_connus: int | None = Field(description="Taille du fichier clients, absent si non monté")
+    stockage: Literal["postgres", "sortie standard"] = Field(
+        description="Où sont journalisés les appels de prédiction"
+    )
 
 
 class ModelInfo(BaseModel):

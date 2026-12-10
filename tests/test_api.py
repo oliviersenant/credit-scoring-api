@@ -28,6 +28,7 @@ def test_health_public(client):
         "model_version": "credit-scoring-v3",
         "commit": "inconnu",
         "clients_connus": 3,
+        "stockage": "sortie standard",
     }
 
 
