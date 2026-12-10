@@ -147,3 +147,9 @@ def test_auc_adversariale(appels, reference):
     assert analyse.auc_adversariale(reference, normal, variables) < 0.6
     decale = normal.assign(EXT_SOURCE_3=normal["EXT_SOURCE_3"] * 0.6)
     assert analyse.auc_adversariale(reference, decale, variables) > 0.7
+
+
+def test_fenetre_trop_petite_ecartee(appels, reference):
+    """Un dossier isolé ne fait pas une moyenne : sa fenêtre n'apparaît pas."""
+    isole = appels[appels["code_http"] == 200].head(1)
+    assert analyse.ecarts_de_moyenne(isole, reference, ["EXT_SOURCE_3"]).empty

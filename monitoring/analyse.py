@@ -134,15 +134,23 @@ def fenetres(appels: pd.DataFrame, pas: str = "5min") -> pd.DataFrame:
 
 
 def ecarts_de_moyenne(
-    appels: pd.DataFrame, reference: pd.DataFrame, variables: list[str], pas: str = "5min"
+    appels: pd.DataFrame,
+    reference: pd.DataFrame,
+    variables: list[str],
+    pas: str = "5min",
+    min_dossiers: int = 20,
 ) -> pd.DataFrame:
     """Par fenêtre et par variable numérique : |moyenne − moyenne de référence| / écart-type de
-    référence. 0,25 = la moyenne s'est déplacée d'un quart d'écart-type."""
+    référence. 0,25 = la moyenne s'est déplacée d'un quart d'écart-type.
+
+    Les fenêtres de moins de `min_dossiers` appels réussis sont écartées : la moyenne d'un
+    dossier isolé s'écarte forcément de la référence, sans rien dire de la population."""
     numeriques = [v for v in variables if pd.api.types.is_numeric_dtype(reference[v])]
     dossiers = entrees(appels, numeriques).astype("float64")
     horodatage = appels.set_index("request_id").loc[dossiers.index, "horodatage"]
     # Alignées sur request_id : les fenêtres gardent leur fuseau, comme celles de `fenetres`.
-    moyennes = dossiers.groupby(horodatage.dt.floor(pas)).mean()
+    groupes = dossiers.groupby(horodatage.dt.floor(pas))
+    moyennes = groupes.mean()[groupes.size() >= min_dossiers]
     ref = reference[numeriques].astype("float64")
     return ((moyennes - ref.mean()) / ref.std()).abs()
 
