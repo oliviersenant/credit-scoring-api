@@ -4,10 +4,19 @@
 #   ~/scoring/                     750 deploy:deploy
 #   ├── docker-compose.yml         640 root:deploy   ce fichier
 #   ├── deploy.sh                  750 root:deploy   seule commande permise à la clé SSH de la CI
-#   ├── .env                       600 deploy:deploy API_KEY, jamais dans git ni dans l'image
+#   ├── .env                       600 deploy:deploy API_KEY, DATABASE_URL (rôle scoring_api)
+#   ├── db.env                     600 deploy:deploy mots de passe de la base (voir plus bas)
+#   ├── postgres/                  755 root:deploy   copie de deploy/postgres/
+#   │   ├── 01_roles.sh            755 root:deploy   rôles, à la création de la base
+#   │   └── 02_schema.sql          644 root:deploy   table predictions et droits
 #   ├── data/                      755 deploy:deploy
 #   │   └── features_test.parquet  644 deploy:deploy
 #   └── etiquette                  SHA de l'image en service, écrit par deploy.sh
+#
+# db.env contient POSTGRES_PASSWORD (propriétaire, administration seule), API_DB_PASSWORD et
+# LECTURE_DB_PASSWORD. API_DB_PASSWORD se retrouve dans DATABASE_URL de .env :
+#   DATABASE_URL=postgresql://scoring_api:<API_DB_PASSWORD>@db:5432/scoring
+# Deux fichiers et non un : le conteneur de l'API ne reçoit pas le mot de passe propriétaire.
 #
 # Ces fichiers ne sont pas mis à jour par la CI : une modification de deploy/ se recopie à la
 # main sur le VPS.
@@ -35,6 +44,12 @@ services:
     # Joignable depuis la machine seulement : Caddy est la seule porte d'entrée publique (HTTPS).
     ports:
       - "127.0.0.1:8010:8000"
+    # `default` pour la publication du port, `interne` pour joindre la base.
+    networks: [default, interne]
+    # L'API refuse de démarrer sans sa base : elle attend que le schéma soit en place.
+    depends_on:
+      db:
+        condition: service_healthy
     restart: unless-stopped
 
     # Durcissement : système de fichiers en lecture seule, aucun privilège noyau.
@@ -65,3 +80,58 @@ services:
       options:
         max-size: 10m
         max-file: "3"
+
+  # Base des appels de prédiction (table `predictions`), pour le monitoring et le drift.
+  db:
+    image: postgres:17-alpine
+    env_file: db.env
+    environment:
+      POSTGRES_DB: scoring
+      POSTGRES_USER: scoring
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Rôles et schéma, joués une seule fois, quand le volume est vide. Lisibles par tous pour
+      # la même raison que data/ : l'utilisateur du conteneur est un « autre » pour le VPS.
+      - ./postgres:/docker-entrypoint-initdb.d:ro
+    # Réseau interne seulement : aucun port publié, aucune sortie vers Internet. On l'atteint
+    # depuis l'API, ou en console : docker compose -p scoring exec db psql -U scoring_lecture scoring
+    networks: [interne]
+    restart: unless-stopped
+
+    # Durcissement, comme l'API : lancé directement sous l'utilisateur postgres (uid 70 de
+    # l'image alpine), il n'a besoin d'aucun privilège noyau pour changer d'utilisateur.
+    user: "70:70"
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /var/run/postgresql:uid=70,gid=70,mode=0775
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    cpus: 0.5
+
+    # Par TCP (-h 127.0.0.1) : pendant l'initialisation (rôles, schéma), le serveur provisoire
+    # n'écoute que sur le socket local. Saine = schéma en place.
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "scoring", "-d", "scoring"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+      start_interval: 1s
+
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+networks:
+  interne:
+    internal: true
+
+volumes:
+  # Les appels de production. Survit aux redéploiements de l'API ; `docker compose down -v`
+  # l'effacerait.
+  pgdata:

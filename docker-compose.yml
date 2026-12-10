@@ -1,4 +1,4 @@
-# Lance l'API localement dans son conteneur.
+# Lance l'API et sa base de prédictions localement.
 #
 #   cp .env.example .env                       # puis choisir API_KEY
 #   docker compose up --build                  # http://localhost:8000/docs (API_PORT pour changer)
@@ -6,6 +6,14 @@
 # Le fichier clients (GET /predict/{sk_id_curr}) est monté en lecture seule depuis CLIENTS_DIR,
 # qui doit contenir features_test.parquet (par défaut ./data, ignoré par git). Sans lui, l'API
 # démarre quand même et cette route répond 503.
+#
+# La base PostgreSQL reçoit chaque appel de prédiction (table `predictions`). Elle est publiée
+# sur 127.0.0.1:${DB_PORT:-5433} pour le notebook et le dashboard, en lecture :
+#
+#   postgresql://scoring_lecture:local@localhost:5433/scoring
+#
+# Mots de passe « local » par défaut : cette base ne contient que des essais. En production, ils
+# viennent de db.env (voir deploy/).
 
 services:
   api:
@@ -17,8 +25,39 @@ services:
     env_file: .env
     environment:
       CLIENTS_PATH: /data/features_test.parquet
+      DATABASE_URL: postgresql://scoring_api:${API_DB_PASSWORD:-local}@db:5432/scoring
     volumes:
       - ${CLIENTS_DIR:-./data}:/data:ro
     ports:
       - "${API_PORT:-8000}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
     restart: unless-stopped
+
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: scoring
+      POSTGRES_USER: scoring
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local}
+      API_DB_PASSWORD: ${API_DB_PASSWORD:-local}
+      LECTURE_DB_PASSWORD: ${LECTURE_DB_PASSWORD:-local}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./deploy/postgres:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "127.0.0.1:${DB_PORT:-5433}:5432"
+    healthcheck:
+      # Par TCP (-h 127.0.0.1) : pendant l'initialisation (rôles, schéma), le serveur
+      # provisoire n'écoute que sur le socket local. Prête = schéma en place.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "scoring", "-d", "scoring"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 20s
+      start_interval: 1s
+    restart: unless-stopped
+
+volumes:
+  pgdata:
