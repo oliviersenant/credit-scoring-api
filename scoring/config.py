@@ -22,3 +22,7 @@ class Reglages(BaseSettings):
     git_sha: str = "inconnu"
     # Appels de prédiction admis par adresse IP et par minute (0 = sans limite).
     limite_par_minute: int = Field(60, ge=0)
+    # Base des appels de prédiction (rôle `scoring_api`, droit d'insertion seul). Facultative :
+    # sans elle, chaque appel n'est tracé que sur la sortie standard. Fournie, elle doit être
+    # joignable au démarrage, sinon l'API refuse de démarrer.
+    database_url: SecretStr | None = None

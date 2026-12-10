@@ -9,6 +9,10 @@ Lancement : `uvicorn --factory app.main:create_app` (variable `API_KEY` obligato
   répondre 500 aux clients.
 
 Les tests injectent leurs propres réglages ; le modèle reste le vrai (3 Mo, chargé en ~30 ms).
+
+Chaque appel à `/predict*`, réussi ou non, est journalisé par le middleware `journaliser`
+(voir `scoring/journal.py`) : sur la sortie standard, et dans PostgreSQL si `DATABASE_URL` est
+fourni.
 """
 
 import logging
@@ -16,21 +20,24 @@ import time
 import uuid
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from datetime import UTC, datetime
 
 from fastapi import Depends, FastAPI, HTTPException, Path, Request, status
 from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import ValidationError
+from starlette.concurrency import run_in_threadpool
 
 from app.limite import LimiteDebit
 from app.schemas import HealthResponse, ModelInfo, PredictionResponse
 from app.security import verifier_cle_api
 from scoring.clients import RegistreClients
 from scoring.config import Reglages
+from scoring.journal import Appel, Journal, JournalPostgres, configurer_trace, tracer
 from scoring.model import ModeleScoring
 
-journal = logging.getLogger("uvicorn.error")
+journal_uvicorn = logging.getLogger("uvicorn.error")
 
 DESCRIPTION = """
 Rend la **probabilité de défaut** d'un demandeur de crédit et la **décision** qui en découle.
@@ -52,10 +59,14 @@ def create_app(
     reglages: Reglages | None = None,
     modele: ModeleScoring | None = None,
     clients: RegistreClients | None = None,
+    journal: Journal | None = None,
 ) -> FastAPI:
     reglages = reglages or Reglages()
     modele = modele or ModeleScoring.charger(reglages.artefacts_dir)
     variables = [v["nom"] for v in modele.contrat["variables"]]
+    configurer_trace()
+    if journal is None and reglages.database_url is not None:
+        journal = JournalPostgres(reglages.database_url.get_secret_value())
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
@@ -67,8 +78,14 @@ def create_app(
             else:
                 # Le fichier clients sert à la démo : son absence ne doit pas couper le scoring.
                 # Elle se voit dans /health (clients_connus = null) et GET /predict/{id} → 503.
-                journal.warning("fichier clients introuvable : %s", chemin)
-        yield
+                journal_uvicorn.warning("fichier clients introuvable : %s", chemin)
+        if journal is not None:
+            journal.ouvrir()
+        try:
+            yield
+        finally:
+            if journal is not None:
+                journal.fermer()
 
     app = FastAPI(
         title="Scoring crédit · Prêt à Dépenser",
@@ -87,22 +104,62 @@ def create_app(
         erreurs = [
             {k: v for k, v in e.items() if k not in ("input", "ctx", "url")} for e in exc.errors()
         ]
+        request.state.trace["champs_invalides"] = champs_en_cause(erreurs)
         return JSONResponse(
             status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             content={"detail": jsonable_encoder(erreurs)},
         )
 
+    def enregistrer(appel: Appel) -> None:
+        tracer(appel)
+        if journal is None:
+            return
+        try:
+            journal.enregistrer(appel)
+        except Exception:
+            # La prédiction est juste : une base en panne ne doit pas la faire échouer. La ligne
+            # JSON ci-dessus reste la trace de l'appel.
+            journal_uvicorn.exception("appel %s non enregistré en base", appel.request_id)
+
     @app.middleware("http")
-    async def identifiant_de_requete(request: Request, call_next):
+    async def journaliser(request: Request, call_next):
+        """Identifiant de requête pour tous ; journal pour chaque appel de prédiction.
+
+        Les routes et les gestionnaires d'erreurs remplissent `request.state.trace` (entrées,
+        score, champs invalides) ; ce middleware y ajoute ce que lui seul connaît (code HTTP,
+        latence totale) et écrit le tout. Les refus en amont de la route (401, 429, 422 sur le
+        corps) sont ainsi journalisés eux aussi.
+        """
         request.state.request_id = uuid.uuid4().hex
-        reponse = await call_next(request)
-        reponse.headers["X-Request-ID"] = request.state.request_id
-        return reponse
+        request.state.trace = {}
+        horodatage = datetime.now(UTC)
+        debut = time.perf_counter()
+        code = 500  # si la route lève une exception imprévue
+        try:
+            reponse = await call_next(request)
+            code = reponse.status_code
+            reponse.headers["X-Request-ID"] = request.state.request_id
+            return reponse
+        finally:
+            if request.url.path.startswith("/predict"):
+                route = request.scope.get("route")
+                appel = Appel(
+                    request_id=request.state.request_id,
+                    horodatage=horodatage,
+                    route=f"{request.method} {route.path if route else request.url.path}",
+                    code_http=code,
+                    model_version=modele.version,
+                    commit_sha=reglages.git_sha,
+                    latence_totale_ms=round((time.perf_counter() - debut) * 1000, 3),
+                    sk_id_curr=identifiant_demande(request),
+                    **request.state.trace,
+                )
+                await run_in_threadpool(enregistrer, appel)
 
     def repondre(request: Request, dossier: dict, sk_id_curr: int | None) -> PredictionResponse:
         debut = time.perf_counter()
         prediction = modele.predire([dossier])[0]
-        return PredictionResponse(
+        reponse = PredictionResponse(
             request_id=request.state.request_id,
             sk_id_curr=sk_id_curr,
             score=prediction.score,
@@ -111,6 +168,15 @@ def create_app(
             model_version=modele.version,
             latency_ms=round((time.perf_counter() - debut) * 1000, 3),
         )
+        request.state.trace.update(
+            # Valeurs manquantes omises : une clé absente dit la même chose, en moins de place.
+            entrees={k: v for k, v in dossier.items() if v is not None},
+            score=reponse.score,
+            decision=reponse.decision,
+            seuil=reponse.seuil,
+            latence_inference_ms=reponse.latency_ms,
+        )
+        return reponse
 
     DossierClient = modele.schema
 
@@ -123,6 +189,7 @@ def create_app(
             model_version=modele.version,
             commit=reglages.git_sha,
             clients_connus=len(registre) if registre is not None else None,
+            stockage="postgres" if journal is not None else "sortie standard",
         )
 
     @app.get("/model", response_model=ModelInfo, tags=["supervision"])
@@ -188,7 +255,22 @@ def create_app(
             dossier = DossierClient.model_validate(brut)
         except ValidationError as e:
             erreurs = e.errors(include_url=False, include_context=False, include_input=False)
+            request.state.trace["champs_invalides"] = champs_en_cause(erreurs)
             raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, erreurs) from e
         return repondre(request, dossier.model_dump(), sk_id_curr)
 
     return app
+
+
+def champs_en_cause(erreurs: list[dict]) -> list[str]:
+    """Noms des champs refusés par la validation, sans leurs valeurs."""
+    return sorted({str(e["loc"][-1]) for e in erreurs if e.get("loc")})
+
+
+def identifiant_demande(request: Request) -> int | None:
+    """`sk_id_curr` du chemin, même si l'appel a été refusé avant d'atteindre la route."""
+    brut = request.scope.get("path_params", {}).get("sk_id_curr")
+    # Au-delà de 18 chiffres, l'identifiant ne tient pas dans un bigint : ce n'en est pas un.
+    if isinstance(brut, str) and brut.isdigit() and len(brut) <= 18:
+        return int(brut)
+    return None
