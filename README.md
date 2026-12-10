@@ -48,6 +48,20 @@ docker compose up --build       # API sur :8000, base sur 127.0.0.1:5433
 psql postgresql://scoring_lecture:local@localhost:5433/scoring
 ```
 
+## Simuler du trafic de production
+
+```bash
+uv run python -m scripts.build_reference         # référence : 20 000 clients d'entraînement
+export SCORING_API_KEY=...                       # clé de l'environnement visé
+uv run python -m scripts.simulate_traffic        # 3 000 appels vers la production, ~56 min
+```
+
+Le simulateur rejoue des clients jamais vus à l'entraînement et injecte trois incidents à des
+moments connus : une dérive de `EXT_SOURCE_2/3`, un partenaire qui envoie un champ dans un
+mauvais format, une rafale d'appels. Le détail est dans la docstring de
+`scripts/simulate_traffic.py`. Les deux scripts écrivent dans `data/`, hors git, parce qu'ils
+contiennent des données Home Credit.
+
 ## Structure
 
 ```
