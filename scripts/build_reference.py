@@ -29,7 +29,10 @@ les variables d'entrée, la question ne se pose pas.
 - `data/reference/reference.parquet` : `SK_ID_CURR`, `TARGET`, les 446 variables, `score`,
   `decision` ;
 - `data/reference/reference.json` : provenance (fichier source et son empreinte, graine, taille,
-  clients écartés, version du modèle).
+  clients écartés, version du modèle) ;
+- `data/reference/importances.csv` : part de chaque variable brute dans le gain total du modèle
+  (les modalités encodées sont regroupées sous leur variable). Sert à ordonner l'analyse du
+  drift : une dérive sur une variable que le modèle n'utilise presque pas compte moins.
 """
 
 import argparse
@@ -57,6 +60,24 @@ def empreinte(chemin: Path) -> str:
         for bloc in iter(lambda: f.read(1 << 20), b""):
             h.update(bloc)
     return h.hexdigest()
+
+
+def importances(modele: ModeleScoring) -> pd.Series:
+    """Part du gain LightGBM par variable brute, modalités encodées regroupées."""
+    preparation = modele.pipeline.named_steps["preprocessing"]
+    origine = {}
+    for nom, transformeur, colonnes in preparation.transformers_:
+        if nom == "remainder":
+            continue
+        for sortie in transformeur.get_feature_names_out(colonnes):
+            # Une colonne encodée s'appelle <variable>_<modalité> : on garde la variable la plus
+            # longue qui en est le préfixe (FLAG_DOC_1 ne doit pas capter FLAG_DOC_10_x).
+            candidates = [c for c in colonnes if sortie == c or sortie.startswith(f"{c}_")]
+            origine[sortie] = max(candidates, key=len)
+    gain = modele.pipeline.named_steps["modele"].booster_.feature_importance("gain")
+    noms = [origine[n] for n in preparation.get_feature_names_out()]
+    parts = pd.Series(gain, index=noms).groupby(level=0).sum()
+    return (parts / parts.sum()).sort_values(ascending=False).rename("part_du_gain")
 
 
 def main() -> None:
@@ -118,6 +139,7 @@ def main() -> None:
         "taux_de_refus": round(float((reference["decision"] == "refuse").mean()), 4),
     }
     (args.sortie / "reference.json").write_text(json.dumps(provenance, indent=2) + "\n")
+    importances(modele).rename_axis("variable").to_csv(args.sortie / "importances.csv")
     print(json.dumps(provenance, indent=2, ensure_ascii=False))
 
 

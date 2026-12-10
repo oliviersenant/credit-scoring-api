@@ -1,0 +1,39 @@
+# Environnement de l'analyse de production (notebook de drift, dashboard), séparé de celui de
+# l'API : Evidently (0.7) ne fonctionne pas encore avec pandas 3, que l'API utilise. L'analyse
+# tourne hors ligne sur des données exportées ; elle n'a pas besoin du modèle ni de l'API.
+#
+#   uv run --project monitoring streamlit run monitoring/app.py
+#   uv run --project monitoring jupyter nbconvert --execute --to notebook --inplace notebooks/01_drift.ipynb
+
+[project]
+name = "credit-scoring-monitoring"
+version = "0.1.0"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "pandas>=2.2,<3",
+    "pyarrow>=17.0.0",
+    "numpy>=1.26.0",
+    "scipy>=1.13",
+    "scikit-learn>=1.5",
+    "evidently>=0.7.23,<0.8",
+    "plotly>=5.24",
+    "streamlit>=1.40",
+    "psycopg[binary]>=3.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "ipykernel>=6.29",
+    "nbconvert>=7.16",
+    "nbformat>=5.10",
+    "jupyter-client>=8.6",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
