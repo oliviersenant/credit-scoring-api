@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from pydantic import SecretStr
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 RACINE = Path(__file__).resolve().parents[1]
@@ -17,3 +17,8 @@ class Reglages(BaseSettings):
     # Fichier des clients connus, pour GET /predict/{sk_id_curr}. Facultatif : sans lui, l'API
     # démarre et cette route répond 503. Jamais copié dans l'image (licence Home Credit).
     clients_path: Path | None = None
+    # Commit du code servi, posé dans l'image au build (ARG GIT_SHA). Exposé par /health : le
+    # smoke test vérifie que c'est bien la nouvelle version qui répond, pas l'ancienne.
+    git_sha: str = "inconnu"
+    # Appels de prédiction admis par adresse IP et par minute (0 = sans limite).
+    limite_par_minute: int = Field(60, ge=0)
