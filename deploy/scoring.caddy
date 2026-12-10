@@ -1,6 +1,10 @@
 # Site scoring.senant.dev sur le VPS, copié (en root) dans /etc/caddy/sites/scoring.caddy, puis
 # `caddy validate --config /etc/caddy/Caddyfile && systemctl reload caddy`.
 #
+# Piège : `caddy validate` lancé en root crée le fichier de log ci-dessous au nom de root, et le
+# service (utilisateur caddy) ne peut plus l'ouvrir : le rechargement échoue. Après le premier
+# validate : `chown caddy:caddy /var/log/caddy/scoring.log`.
+#
 # Caddy est la seule porte d'entrée publique : il termine le HTTPS (certificat Let's Encrypt
 # automatique, DNS wildcard *.senant.dev) et relaie vers l'API, qui n'écoute que sur
 # 127.0.0.1:8010. Le snippet `securite` (en-têtes, compression) est défini dans le Caddyfile.

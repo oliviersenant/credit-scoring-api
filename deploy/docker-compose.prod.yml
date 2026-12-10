@@ -1,12 +1,16 @@
 # Production sur le VPS, sous l'utilisateur `deploy` (Docker sans root). Copié dans
 # ~/scoring/docker-compose.yml et lancé par deploy.sh, jamais à la main :
 #
-#   ~/scoring/
-#   ├── docker-compose.yml     ce fichier
-#   ├── deploy.sh              seule commande permise à la clé SSH de la CI
-#   ├── .env                   API_KEY (chmod 600), jamais dans git ni dans l'image
-#   ├── data/features_test.parquet
-#   └── etiquette              SHA de l'image en service, écrit par deploy.sh
+#   ~/scoring/                     750 deploy:deploy
+#   ├── docker-compose.yml         640 root:deploy   ce fichier
+#   ├── deploy.sh                  750 root:deploy   seule commande permise à la clé SSH de la CI
+#   ├── .env                       600 deploy:deploy API_KEY, jamais dans git ni dans l'image
+#   ├── data/                      755 deploy:deploy
+#   │   └── features_test.parquet  644 deploy:deploy
+#   └── etiquette                  SHA de l'image en service, écrit par deploy.sh
+#
+# Ces fichiers ne sont pas mis à jour par la CI : une modification de deploy/ se recopie à la
+# main sur le VPS.
 #
 # L'image est tirée de GHCR par son SHA de commit (IMAGE_TAG, fourni par deploy.sh) : la
 # version qui tourne est toujours un commit précis de main.
@@ -21,6 +25,11 @@ services:
       # limite de débit. Sûr parce que le port n'est ouvert que sur 127.0.0.1 : de l'extérieur,
       # seul Caddy l'atteint, et il écrase l'en-tête qu'enverrait le client.
       FORWARDED_ALLOW_IPS: "*"
+    # Lisible par tous, et non 640 : en Docker sans root, l'utilisateur `app` du conteneur
+    # devient sur le VPS un numéro de la plage réservée à deploy (/etc/subuid), pas deploy
+    # lui-même. Pour le noyau c'est un « autre » ; en 640, l'API ne démarre pas
+    # (PermissionError). Les autres comptes du VPS n'y accèdent pas pour autant : ~deploy et
+    # ~/scoring restent en 750, et le conteneur atteint le dossier monté sans les traverser.
     volumes:
       - ./data:/data:ro
     # Joignable depuis la machine seulement : Caddy est la seule porte d'entrée publique (HTTPS).
