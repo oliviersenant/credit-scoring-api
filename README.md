@@ -33,6 +33,21 @@ son contrat d'entrée et l'empreinte SHA-256 du fichier.
   le convertit en valeur manquante et calcule elle-même le drapeau associé, selon la règle
   écrite dans le manifest. Les appelants envoient les données brutes.
 
+## Données de production
+
+Chaque appel à `/predict*`, réussi ou non, est enregistré dans PostgreSQL (table `predictions`) :
+entrées (succès seulement), score, décision, latences, code HTTP, versions du modèle et du code.
+Une ligne JSON par appel part aussi sur la sortie standard. Les droits sont minimaux : l'API
+peut seulement insérer, l'analyse peut seulement lire.
+
+Architecture, schéma, volume, RGPD et requêtes utiles : [docs/stockage.md](docs/stockage.md).
+
+```bash
+cp .env.example .env            # choisir API_KEY
+docker compose up --build       # API sur :8000, base sur 127.0.0.1:5433
+psql postgresql://scoring_lecture:local@localhost:5433/scoring
+```
+
 ## Structure
 
 ```
