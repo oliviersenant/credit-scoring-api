@@ -262,6 +262,10 @@ def rapport_drift(reference: pd.DataFrame, courant: pd.DataFrame, variables: lis
     from evidently.presets import DataDriftPreset
 
     ref, cour = aligner_types(reference, courant, variables)
+    # Une variable jamais renseignée d'un côté n'a pas de distribution à comparer : signalée à
+    # part (c'est en soi une anomalie à regarder), hors du calcul.
+    vides = [v for v in variables if ref[v].isna().all() or cour[v].isna().all()]
+    variables = [v for v in variables if v not in vides]
     # Types déclarés, pas devinés : un code à deux lettres ou un drapeau 0/1 serait sinon mal lu.
     definition = DataDefinition(
         numerical_columns=[v for v in variables if ref[v].dtype != object],
@@ -285,6 +289,16 @@ def rapport_drift(reference: pd.DataFrame, courant: pd.DataFrame, variables: lis
                 "valeur": valeur,
                 "seuil": seuil,
                 "derive": valeur < seuil if p_value else valeur >= seuil,
+            }
+        )
+    for v in vides:
+        lignes.append(
+            {
+                "variable": v,
+                "methode": "vide d'un côté",
+                "valeur": np.nan,
+                "seuil": np.nan,
+                "derive": False,
             }
         )
     return instantane, pd.DataFrame(lignes)

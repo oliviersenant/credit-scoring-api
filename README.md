@@ -48,6 +48,20 @@ docker compose up --build       # API sur :8000, base sur 127.0.0.1:5433
 psql postgresql://scoring_lecture:local@localhost:5433/scoring
 ```
 
+## Monitoring
+
+Un dashboard Streamlit suit la santé du service (codes de réponse, latence), les scores et les
+décisions, et le data drift par rapport à l'entraînement, avec des alertes par fenêtre de 5
+minutes. Le notebook `notebooks/01_drift.ipynb` porte l'étude complète du drift.
+
+```bash
+scripts/export_production.sh                                  # données de production → data/
+uv run --project monitoring streamlit run monitoring/app.py   # http://localhost:8501
+```
+
+Comment lire chaque graphique, que veut dire chaque alerte et quoi faire :
+[docs/monitoring.md](docs/monitoring.md).
+
 ## Simuler du trafic de production
 
 ```bash
