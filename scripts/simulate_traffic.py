@@ -70,7 +70,21 @@ class Api:
         self.delai_s = delai_s
 
     def appeler(self, methode: str, chemin: str, corps: dict | None = None, cle: str | None = None):
-        """Rend (code HTTP, request_id, Retry-After, latence vue du client en ms)."""
+        """Rend (code HTTP, request_id, Retry-After, latence vue du client en ms).
+
+        Une coupure réseau (ou un redéploiement de l'API pendant la simulation) ne l'arrête pas :
+        trois nouvelles tentatives espacées, puis l'appel est consigné avec le code 0.
+        """
+        for attente in (2, 5, 15, None):
+            try:
+                return self._appeler(methode, chemin, corps, cle)
+            except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+                if attente is None:
+                    print(f"  appel abandonné ({e})")
+                    return 0, None, None, None
+                time.sleep(attente)
+
+    def _appeler(self, methode: str, chemin: str, corps: dict | None, cle: str | None):
         donnees = json.dumps(corps).encode() if corps is not None else None
         requete = urllib.request.Request(self.url + chemin, data=donnees, method=methode)
         requete.add_header("X-API-Key", self.cle if cle is None else cle)

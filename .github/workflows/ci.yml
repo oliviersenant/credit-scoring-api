@@ -69,6 +69,12 @@ jobs:
           TEST_DATABASE_URL: postgresql://postgres:test@localhost:5432/postgres
         run: uv run pytest -rs
 
+      # Environnement séparé (Evidently demande pandas < 3) : analyse de production et alertes,
+      # testées sur un journal synthétique où chaque incident injecté doit être détecté.
+      - name: Tests de l'analyse de production
+        working-directory: monitoring
+        run: uv sync --locked && uv run pytest -W ignore::DeprecationWarning
+
   image:
     name: Image Docker
     needs: test
