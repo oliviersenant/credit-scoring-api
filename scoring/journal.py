@@ -16,7 +16,7 @@ suivre le fonctionnement du service (taux d'erreur, latence).
 | `score`, `decision`, `seuil` | la distribution des scores, le taux de refus |
 | `model_version`, `commit_sha` | savoir quel modèle et quel code ont répondu |
 | `latence_inference_ms` | le temps du modèle seul (préparation + `predict_proba`) |
-| `latence_totale_ms` | le temps vu par l'appelant, validation et sérialisation comprises |
+| `latence_totale_ms` | requête → réponse prête, **hors écriture en base** (voir plus bas) |
 | `champs_invalides` (422) | quels champs les appelants envoient mal, **sans leurs valeurs** |
 
 Les entrées ne sont gardées que pour les appels réussis : un appel refusé (clé fausse, dossier
@@ -31,9 +31,12 @@ hors contrat) n'a pas à laisser les données d'un client en base. La table l'im
    `DATABASE_URL` est fourni. La base est faite pour l'analyse : requêtes SQL, chargement dans
    pandas pour Evidently et le dashboard.
 
-L'écriture en base se fait **pendant** la requête, avant l'envoi de la réponse : simple et
-mesurable. Son coût sera profilé à l'étape d'optimisation. Une base en panne ne fait pas
-échouer la prédiction : l'erreur est journalisée et la réponse part quand même.
+L'écriture en base se fait **pendant** la requête, avant l'envoi de la réponse : l'appelant
+l'attend donc, mais un appel auquel on a répondu est toujours tracé. La sortir du chemin de la
+réponse (tâche de fond) ferait gagner ~6 ms sur le VPS, au prix d'appels perdus si l'API
+s'arrête entre la réponse et l'écriture : pour des décisions de crédit, la trace passe avant.
+Sa durée est mesurée et figure dans la ligne JSON (`ecriture_ms`). Une base en panne ne fait
+pas échouer la prédiction : l'erreur est journalisée et la réponse part quand même.
 """
 
 import json
@@ -89,10 +92,17 @@ def configurer_trace() -> None:
         TRACE.setLevel(logging.INFO)
 
 
-def tracer(appel: Appel) -> None:
-    """Ligne JSON sur la sortie standard, sans les entrées (trop lourdes pour des logs)."""
+def tracer(appel: Appel, ecriture_ms: float | None = None) -> None:
+    """Ligne JSON sur la sortie standard, sans les entrées (trop lourdes pour des logs).
+
+    `ecriture_ms` est la durée de l'insertion en base. Elle ne peut pas figurer dans la ligne
+    insérée elle-même (elle n'est connue qu'une fois l'insertion faite) : on la trace ici,
+    juste après.
+    """
     ligne = {k: v for k, v in asdict(appel).items() if k != "entrees" and v is not None}
     ligne["horodatage"] = appel.horodatage.isoformat()
+    if ecriture_ms is not None:
+        ligne["ecriture_ms"] = ecriture_ms
     TRACE.info(json.dumps(ligne, ensure_ascii=False))
 
 

@@ -111,15 +111,17 @@ def create_app(
         )
 
     def enregistrer(appel: Appel) -> None:
-        tracer(appel)
-        if journal is None:
-            return
-        try:
-            journal.enregistrer(appel)
-        except Exception:
-            # La prédiction est juste : une base en panne ne doit pas la faire échouer. La ligne
-            # JSON ci-dessus reste la trace de l'appel.
-            journal_uvicorn.exception("appel %s non enregistré en base", appel.request_id)
+        ecriture_ms = None
+        if journal is not None:
+            debut = time.perf_counter()
+            try:
+                journal.enregistrer(appel)
+                ecriture_ms = round((time.perf_counter() - debut) * 1000, 3)
+            except Exception:
+                # La prédiction est juste : une base en panne ne doit pas la faire échouer. La
+                # ligne JSON ci-dessous reste la trace de l'appel.
+                journal_uvicorn.exception("appel %s non enregistré en base", appel.request_id)
+        tracer(appel, ecriture_ms)
 
     @app.middleware("http")
     async def journaliser(request: Request, call_next):
