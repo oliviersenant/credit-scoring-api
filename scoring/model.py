@@ -90,25 +90,32 @@ class ModeleScoring:
         return float(self.manifest["seuil_decision"])
 
     def preparer(self, dossiers: list[dict[str, Any]]) -> pd.DataFrame:
-        """Dossiers validés (variables brutes) → tableau de 447 colonnes attendu par le modèle."""
-        entrees = self.manifest["entrees"]
+        """Dossiers validés (variables brutes) → tableau de 447 colonnes attendu par le modèle.
+
+        Chaque colonne est convertie au type de l'entraînement en numpy, puis le DataFrame est
+        construit **en une fois**. Le modifier colonne par colonne (`df[c] = df[c].astype(…)`)
+        coûtait ~80 ms par appel sur le VPS : 447 opérations pandas, chacune avec un coût fixe
+        (copie, vérifications, réorganisation des blocs), pour un seul dossier.
+        """
+        sentinelles = self.manifest["pretraitement"]["sentinelles"]
         calculees = set(self.manifest["pretraitement"]["colonnes_calculees"])
-        brutes = [e["nom"] for e in entrees if e["nom"] not in calculees]
-        df = pd.DataFrame(dossiers, columns=brutes)
-
-        for colonne, valeur in self.manifest["pretraitement"]["sentinelles"].items():
-            serie = df[colonne].astype("float64")
-            df[f"{colonne}_SENTINELLE"] = (serie == valeur).astype("int8")
-            df[colonne] = serie.mask(serie == float(valeur))
-
-        for e in entrees:
-            type_ = TYPES_PANDAS[e["type"]]
+        colonnes: dict[str, Any] = {}
+        for e in self.manifest["entrees"]:
+            nom, type_ = e["nom"], TYPES_PANDAS[e["type"]]
+            if nom in calculees:  # posée avec sa colonne source
+                continue
+            valeurs = [d.get(nom) for d in dossiers]
             if type_ == "str":
                 # None → NaN : l'imputeur du pipeline ne reconnaît que NaN comme manquant.
-                df[e["nom"]] = pd.Series(df[e["nom"]].to_numpy(dtype=object), dtype="str")
-            else:
-                df[e["nom"]] = df[e["nom"]].astype(type_)
-        return df[[e["nom"] for e in entrees]]
+                colonnes[nom] = pd.array(np.array(valeurs, dtype=object), dtype="str")
+                continue
+            serie = np.array([np.nan if v is None else v for v in valeurs], dtype="float64")
+            if nom in sentinelles:
+                code = float(sentinelles[nom])
+                colonnes[f"{nom}_SENTINELLE"] = (serie == code).astype("int8")
+                serie[serie == code] = np.nan
+            colonnes[nom] = serie.astype(type_)
+        return pd.DataFrame({e["nom"]: colonnes[e["nom"]] for e in self.manifest["entrees"]})
 
     def predire(self, dossiers: list[dict[str, Any]]) -> list[Prediction]:
         scores = self.pipeline.predict_proba(self.preparer(dossiers))[:, 1]
