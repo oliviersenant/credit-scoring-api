@@ -1,0 +1,12 @@
+scoring_api@scoring=> SELECT count(*) FROM predictions;
+ERROR:  permission denied for table predictions
+
+scoring_lecture@scoring=> DELETE FROM predictions;
+ERROR:  permission denied for table predictions
+
+scoring_api@scoring=> INSERT INTO predictions (request_id, horodatage, route, code_http, entrees,
+  model_version, commit_sha, latence_totale_ms)
+VALUES (gen_random_uuid(), now(), 'POST /predict', 401, '{"AMT_CREDIT": 1}',
+  'credit-scoring-v3', 'demo', 1.0);
+ERROR:  new row for relation "predictions" violates check constraint "entrees_si_succes"
+DETAIL:  Failing row contains (request_id, horodatage, route, code_http, entrees, model_version, commit_sha, latence_totale_ms) = (64cceba1-2358-44ad-a69b-1bf9ba524e9f, 2026-12-15 19:53:22.486787+00, POST /predict, 401, {"AMT_CREDIT": 1}, credit-scoring-v3, demo, 1).

@@ -1,0 +1,21 @@
+scoring_lecture@scoring=> SELECT code_http, count(*) AS appels,
+       count(entrees) AS avec_entrees, count(champs_invalides) AS avec_champs
+FROM predictions GROUP BY 1 ORDER BY 1;
+ code_http | appels | avec_entrees | avec_champs 
+-----------+--------+--------------+-------------
+       200 |   2848 |         2848 |           0
+       401 |     16 |            0 |           0
+       404 |     51 |            0 |           0
+       422 |    100 |            0 |         100
+       429 |     78 |            0 |           0
+(5 rows)
+
+scoring_lecture@scoring=> SELECT count(*) AS appels,
+       pg_size_pretty(pg_total_relation_size('predictions')) AS taille_totale,
+       round(avg(pg_column_size(entrees))) AS octets_par_dossier,
+       round(avg((SELECT count(*) FROM jsonb_object_keys(entrees)))) AS variables_par_dossier
+FROM predictions WHERE code_http = 200;
+ appels | taille_totale | octets_par_dossier | variables_par_dossier 
+--------+---------------+--------------------+-----------------------
+   2848 | 16 MB         |               5074 |                   367
+(1 row)
