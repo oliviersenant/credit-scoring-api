@@ -1,6 +1,6 @@
 [project]
 name = "credit-scoring-api"
-version = "0.1.0"
+version = "0.3.0"
 description = "API de scoring crédit en production : FastAPI, Docker, CI/CD, monitoring et data drift"
 readme = "README.md"
 requires-python = ">=3.13,<3.14"

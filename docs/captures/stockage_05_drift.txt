@@ -1,0 +1,21 @@
+scoring_lecture@scoring=> SELECT to_char(date_bin('5 minutes', horodatage, timestamptz '2026-01-01'), 'HH24:MI') AS fenetre, count(*) AS dossiers,
+  round(avg((entrees ->> 'EXT_SOURCE_2')::numeric), 3) AS ext_source_2,
+  round(avg((entrees ->> 'EXT_SOURCE_3')::numeric), 3) AS ext_source_3,
+  round(avg(score)::numeric, 3) AS score_moyen
+FROM predictions WHERE code_http = 200 AND horodatage >= '2026-12-10 14:35+00' AND horodatage < '2026-12-10 15:35+00'
+GROUP BY 1 ORDER BY 1;
+ fenetre | dossiers | ext_source_2 | ext_source_3 | score_moyen 
+---------+----------+--------------+--------------+-------------
+ 14:35   |      185 |        0.537 |        0.501 |       0.072
+ 14:40   |      256 |        0.492 |        0.484 |       0.078
+ 14:45   |      261 |        0.537 |        0.521 |       0.069
+ 14:50   |      262 |        0.529 |        0.501 |       0.073
+ 14:55   |      260 |        0.495 |        0.502 |       0.069
+ 15:00   |      259 |        0.496 |        0.471 |       0.081
+ 15:05   |      270 |        0.381 |        0.374 |       0.105
+ 15:10   |      261 |        0.521 |        0.503 |       0.067
+ 15:15   |      263 |        0.512 |        0.494 |       0.079
+ 15:20   |      191 |        0.525 |        0.506 |       0.071
+ 15:25   |      214 |        0.517 |        0.502 |       0.073
+ 15:30   |      165 |        0.497 |        0.489 |       0.076
+(12 rows)

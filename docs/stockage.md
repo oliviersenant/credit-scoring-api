@@ -96,6 +96,18 @@ demandeurs de crédit, la table contiendrait des données personnelles et financ
 
 ## Consulter la base
 
+Les captures de la base de production sont dans [`captures/`](captures/). Chacune rejoue de
+vraies requêtes `psql` sur le VPS, et `scripts/captures_stockage.py` les régénère :
+
+| Capture | Ce qu'elle montre |
+|---|---|
+| `stockage_01_structure` | colonnes, contraintes et index de `predictions` |
+| `stockage_02_droits` | rôles et droits : l'API insère, l'analyse lit |
+| `stockage_03_volume` | appels par code de réponse, volume stocké par dossier |
+| `stockage_04_service` | erreurs, latence p95 et refus par fenêtre de 5 minutes, champs refusés |
+| `stockage_05_drift` | moyenne des `EXT_SOURCE_*` et du score par fenêtre (incident de drift à 15:05) |
+| `stockage_06_securite` | ce que chaque rôle ne peut pas faire, contrainte `entrees_si_succes` |
+
 Sur le VPS, en console :
 
 ```bash

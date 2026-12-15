@@ -23,6 +23,11 @@ son contrat d'entrée et l'empreinte SHA-256 du fichier.
 
 ### Points de vigilance sur le modèle
 
+Les importances ci-dessous sont mesurées **par permutation sur le coût métier** : on brouille
+une colonne sur 61 503 clients jamais vus à l'entraînement et on mesure la hausse du coût. Le
+gain natif de LightGBM, qui récompense les variables souvent utilisées pour couper, donne un
+classement différent (`EXT_SOURCE_*` à 36 %, `CODE_GENDER` 17ᵉ).
+
 - **Variables protégées.** `CODE_GENDER` est la 4ᵉ variable la plus importante du modèle, l'âge
   la 7ᵉ et la situation familiale la 9ᵉ. Un usage réel demanderait un audit d'équité et,
   probablement, leur retrait.

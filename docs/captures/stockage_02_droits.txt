@@ -1,0 +1,17 @@
+scoring_lecture@scoring=> SELECT rolname AS role, rolsuper AS superutilisateur, rolcanlogin AS connexion
+FROM pg_roles WHERE rolname LIKE 'scoring%' ORDER BY 1;
+      role       | superutilisateur | connexion 
+-----------------+------------------+-----------
+ scoring         | t                | t
+ scoring_api     | f                | t
+ scoring_lecture | f                | t
+(3 rows)
+
+scoring_lecture@scoring=> \dp predictions
+                                    Access privileges
+ Schema |    Name     | Type  |     Access privileges     | Column privileges | Policies 
+--------+-------------+-------+---------------------------+-------------------+----------
+ public | predictions | table | scoring=arwdDxtm/scoring +|                   | 
+        |             |       | scoring_api=a/scoring    +|                   | 
+        |             |       | scoring_lecture=r/scoring |                   | 
+(1 row)

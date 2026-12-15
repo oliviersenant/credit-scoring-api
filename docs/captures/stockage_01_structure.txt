@@ -1,0 +1,26 @@
+scoring_lecture@scoring=> \d predictions
+                            Table "public.predictions"
+        Column        |           Type           | Collation | Nullable | Default 
+----------------------+--------------------------+-----------+----------+---------
+ request_id           | uuid                     |           | not null | 
+ horodatage           | timestamp with time zone |           | not null | 
+ route                | text                     |           | not null | 
+ code_http            | smallint                 |           | not null | 
+ sk_id_curr           | bigint                   |           |          | 
+ entrees              | jsonb                    |           |          | 
+ score                | double precision         |           |          | 
+ decision             | text                     |           |          | 
+ seuil                | double precision         |           |          | 
+ model_version        | text                     |           | not null | 
+ commit_sha           | text                     |           | not null | 
+ latence_inference_ms | real                     |           |          | 
+ latence_totale_ms    | real                     |           | not null | 
+ champs_invalides     | text[]                   |           |          | 
+Indexes:
+    "predictions_pkey" PRIMARY KEY, btree (request_id)
+    "predictions_horodatage" brin (horodatage)
+Check constraints:
+    "entrees_si_succes" CHECK (entrees IS NULL OR code_http = 200)
+    "predictions_decision_check" CHECK (decision = ANY (ARRAY['accorde'::text, 'refuse'::text]))
+    "predictions_score_check" CHECK (score >= 0::double precision AND score <= 1::double precision)
+    "succes_complet" CHECK (code_http <> 200 OR score IS NOT NULL AND decision IS NOT NULL AND entrees IS NOT NULL)
