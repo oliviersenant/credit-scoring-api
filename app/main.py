@@ -89,7 +89,7 @@ def create_app(
 
     app = FastAPI(
         title="Scoring crédit · Prêt à Dépenser",
-        version="0.2.0",
+        version="0.3.0",
         description=DESCRIPTION,
         lifespan=lifespan,
     )
