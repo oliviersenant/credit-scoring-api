@@ -45,6 +45,11 @@ Définie dans [`deploy/postgres/02_schema.sql`](../deploy/postgres/02_schema.sql
 | `latence_totale_ms` | de l'arrivée de la requête à la réponse (validation, modèle, sérialisation), hors écriture en base |
 | `champs_invalides` | pour un 422 : les champs refusés, **sans leurs valeurs** |
 
+L'appelant attend aussi l'écriture de cette ligne, que `latence_totale_ms` ne compte pas : une
+ligne ne peut pas contenir la durée de sa propre insertion. Cette durée figure dans la trace
+JSON de la sortie standard (`ecriture_ms`, `docker logs scoring-api-1`). Sur le VPS, après
+optimisation : ~20 ms enregistrées, ~26 ms vues par le client (mesure du 15/12/2026).
+
 La base refuse elle-même ce que l'API ne doit jamais écrire :
 
 - `entrees_si_succes` : un appel refusé (clé fausse, dossier hors contrat) n'enregistre pas les

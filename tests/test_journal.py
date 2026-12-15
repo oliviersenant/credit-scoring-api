@@ -182,3 +182,23 @@ def test_ligne_json_sans_les_entrees(client, entetes, exemple, caplog):
     assert lignes[0]["request_id"] == r.json()["request_id"]
     assert lignes[0]["score"] == r.json()["score"]
     assert "entrees" not in lignes[0]
+
+
+def test_ligne_json_porte_la_duree_d_ecriture(client, entetes, exemple, caplog):
+    """L'écriture en base est attendue par l'appelant mais absente de `latence_totale_ms` :
+    sa durée est tracée à part."""
+    with caplog.at_level(logging.INFO, logger="scoring.appels"):
+        client.post("/predict", json=exemple, headers=entetes)
+    ligne = next(json.loads(e.getMessage()) for e in caplog.records if e.name == "scoring.appels")
+    assert ligne["ecriture_ms"] >= 0
+
+
+def test_base_en_panne_pas_de_duree_d_ecriture(
+    reglages, modele, registre, entetes, exemple, caplog
+):
+    journal = JournalMemoire(en_panne=True)
+    with caplog.at_level(logging.INFO, logger="scoring.appels"):
+        with TestClient(create_app(reglages, modele, registre, journal)) as c:
+            c.post("/predict", json=exemple, headers=entetes)
+    ligne = next(json.loads(e.getMessage()) for e in caplog.records if e.name == "scoring.appels")
+    assert "ecriture_ms" not in ligne
