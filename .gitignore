@@ -23,3 +23,6 @@ htmlcov/
 
 # --- Résultats de profilage et de bancs d'essai bruts ---
 *.prof
+
+# --- Support de soutenance : remis à part, pas dans le dépôt ---
+presentation/
