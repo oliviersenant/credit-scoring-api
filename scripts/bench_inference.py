@@ -3,9 +3,10 @@ l'optimisation de `preparer()`.
 
     uv run python -m scripts.bench_inference          # PC, features_test de la mission 5
     uv run python -m scripts.bench_inference --json data/bench/pc.json
-    # Sur le VPS, dans le conteneur de l'API (mêmes librairies, même CPU que la production) :
-    docker exec scoring-api-1 python -m scripts.bench_inference \\
-        --clients /data/features_test.parquet --json -
+    # Sur le VPS, dans le conteneur de l'API (mêmes librairies, même CPU que la production).
+    # scripts/ n'est pas dans l'image (.dockerignore) : le script passe par l'entrée standard.
+    docker exec -i -w /app scoring-api-1 python - --clients /data/features_test.parquet \\
+        --json - < scripts/bench_inference.py > data/bench/vps.json
 
 ## Ce qui est mesuré
 
