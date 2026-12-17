@@ -65,4 +65,4 @@ de l'incident.
 | 1. Conventions du dépôt | `docs/conventions` | `v0.1.0` |
 | 2. API, Docker, CI/CD | `feat/api`, `test/cas-critiques`, `ci/deploiement-vps` | `v0.2.0` |
 | 3. Stockage et drift | `feat/stockage-production`, `feat/drift`, `feat/dashboard` | `v0.3.0` |
-| 4. Optimisation | `perf/profilage`, `perf/onnx-runtime` | `v1.0.0` |
+| 4. Optimisation | `perf/preparer`, `perf/mesure-ecriture`, `perf/rapport-optimisation` | `v1.0.0` |
