@@ -107,6 +107,18 @@ deploy/       configuration de déploiement
 docs/         documentation
 ```
 
+## Tests
+
+```bash
+uv run pytest --cov        # tests et couverture de app/ et scoring/ (seuil : 90 %)
+```
+
+Les tests couvrent le contrat d'entrée (champs manquants, hors bornes, mal typés), les codes
+d'erreur (401, 404, 413, 422, 429, 503), l'équivalence des scores avec l'entraînement, le journal
+des appels et les droits de la base. Les tests PostgreSQL tournent en CI, qui fournit une base
+de test (en local : `TEST_DATABASE_URL`). Ceux sur les données Home Credit ne tournent qu'en
+local, les données n'étant pas redistribuables. Couverture en CI : COUVERTURE_CI.
+
 ## Contribuer
 
 `main` est la production : chaque push dessus déploie l'API. Tout changement passe par une

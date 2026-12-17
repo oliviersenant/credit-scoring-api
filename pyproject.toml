@@ -25,6 +25,7 @@ dependencies = [
 dev = [
     "httpx2>=2.16.2",
     "pytest>=8.3.0",
+    "pytest-cov>=7.1.0",
     "ruff>=0.6.0",
 ]
 
@@ -35,6 +36,15 @@ package = false
 testpaths = ["tests"]
 pythonpath = ["."]
 addopts = "-q"
+
+[tool.coverage.run]
+# Le code servi. scripts/ (outils hors ligne) et monitoring/ (son propre environnement) n'en font
+# pas partie.
+source = ["app", "scoring"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 90
 
 [tool.ruff]
 line-length = 100

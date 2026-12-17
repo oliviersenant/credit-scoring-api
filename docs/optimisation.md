@@ -95,8 +95,9 @@ Si le trafic augmente, dans l'ordre :
 
 ```bash
 uv run python -m scripts.bench_inference                     # PC
-docker exec scoring-api-1 python -m scripts.bench_inference \
-    --clients /data/features_test.parquet --json -           # VPS, dans le conteneur
+# VPS, dans le conteneur (scripts/ n'est pas dans l'image : le script passe par l'entrée standard)
+docker exec -i -w /app scoring-api-1 python - --clients /data/features_test.parquet \
+    --json - < scripts/bench_inference.py > data/bench/vps.json
 uv run --with skl2onnx --with onnxmltools --with onnxruntime python -m scripts.essai_onnx
 uv run --with jupyterlab --with matplotlib jupyter lab notebooks/02_optimisation.ipynb
 ```
