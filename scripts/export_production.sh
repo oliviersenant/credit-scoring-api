@@ -8,6 +8,7 @@
 # Sortie (hors git : données de clients) :
 #   data/production/predictions-<date>.csv   l'export daté
 #   data/production/predictions.csv          lien vers le dernier export
+#   data/production/traces.jsonl             traces de l'API en service (dont `ecriture_ms`)
 set -euo pipefail
 
 HOTE="${1:-nova-vps}"
@@ -25,3 +26,14 @@ sudo -u deploy XDG_RUNTIME_DIR=/run/user/$U DOCKER_HOST=unix:///run/user/$U/dock
 mv "$DOSSIER/$FICHIER.partiel" "$DOSSIER/$FICHIER"
 ln -sfn "$FICHIER" "$DOSSIER/predictions.csv"
 echo "$(($(wc -l < "$DOSSIER/$FICHIER") - 1)) appels → data/production/$FICHIER"
+
+# Traces de l'API (une ligne JSON par appel, sans les entrées) : elles seules portent la durée
+# de l'écriture en base (`ecriture_ms`). `docker logs` ne garde que le conteneur en service,
+# donc les appels depuis le dernier déploiement.
+TRACES="traces-$(date -u +%Y%m%dT%H%M%SZ).jsonl"
+ssh -o BatchMode=yes "$HOTE" 'U=$(id -u deploy)
+sudo -u deploy XDG_RUNTIME_DIR=/run/user/$U DOCKER_HOST=unix:///run/user/$U/docker.sock \
+  docker logs scoring-api-1 2>/dev/null' | grep '^{"request_id"' > "$DOSSIER/$TRACES.partiel" || true
+mv "$DOSSIER/$TRACES.partiel" "$DOSSIER/$TRACES"
+ln -sfn "$TRACES" "$DOSSIER/traces.jsonl"
+echo "$(wc -l < "$DOSSIER/$TRACES") traces → data/production/$TRACES"
