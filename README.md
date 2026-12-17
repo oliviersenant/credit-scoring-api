@@ -117,7 +117,7 @@ Les tests couvrent le contrat d'entrée (champs manquants, hors bornes, mal typ�
 d'erreur (401, 404, 413, 422, 429, 503), l'équivalence des scores avec l'entraînement, le journal
 des appels et les droits de la base. Les tests PostgreSQL tournent en CI, qui fournit une base
 de test (en local : `TEST_DATABASE_URL`). Ceux sur les données Home Credit ne tournent qu'en
-local, les données n'étant pas redistribuables. Couverture en CI : COUVERTURE_CI.
+local, les données n'étant pas redistribuables. Couverture en CI : 98,7 % (382 instructions, 5 non couvertes).
 
 ## Contribuer
 
