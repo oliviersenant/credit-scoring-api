@@ -81,6 +81,18 @@ mauvais format, une rafale d'appels. Le détail est dans la docstring de
 `scripts/simulate_traffic.py`. Les deux scripts écrivent dans `data/`, hors git, parce qu'ils
 contiennent des données Home Credit.
 
+## Performances
+
+Une prédiction prend environ **15 ms** sur le VPS (2 vCPU), contre 91 ms avant optimisation, à
+scores identiques. Un appelant placé sur le serveur attend 29 ms en médiane, écriture en base
+comprise. Le goulot n'était pas le modèle (1 % du temps) : c'était la construction du tableau
+d'entrée, colonne par colonne. Mesures, profilage, pistes écartées (dont ONNX Runtime) et passage
+à l'échelle : [docs/optimisation.md](docs/optimisation.md) et `notebooks/02_optimisation.ipynb`.
+
+```bash
+uv run python -m scripts.bench_inference      # temps de chaque étape, un dossier par appel
+```
+
 ## Structure
 
 ```
