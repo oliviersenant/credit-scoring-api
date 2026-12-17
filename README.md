@@ -5,7 +5,8 @@ dossier d'un client et rend une probabilité de défaut et une décision. Le pro
 conteneurisation, le pipeline CI/CD, le stockage des données de production, le suivi du data
 drift et l'optimisation du temps d'inférence.
 
-> Projet en construction. Cette page sera complétée à chaque étape.
+**En service** : https://scoring.senant.dev (documentation interactive sur
+[`/docs`](https://scoring.senant.dev/docs)).
 
 ## Le modèle servi
 
@@ -37,6 +38,53 @@ classement différent (`EXT_SOURCE_*` à 36 %, `CODE_GENDER` 17ᵉ).
 - **Prétraitement hors du modèle.** `DAYS_EMPLOYED = 365243` signifie « sans emploi ». L'API
   le convertit en valeur manquante et calcule elle-même le drapeau associé, selon la règle
   écrite dans le manifest. Les appelants envoient les données brutes.
+
+## Lancer et appeler l'API
+
+En local, avec Docker (API et base PostgreSQL) :
+
+```bash
+cp .env.example .env                 # choisir API_KEY
+docker compose up --build            # API sur http://localhost:8000, Swagger sur /docs
+```
+
+Sans Docker : `uv sync`, puis `uv run uvicorn --factory app.main:create_app` (sans base, chaque
+appel n'est tracé que sur la sortie standard).
+
+| Route | Rôle |
+|---|---|
+| `GET /health` | état du service, commit en service, mode de stockage |
+| `GET /model` | version, seuil et provenance du modèle servi (manifest) |
+| `POST /predict` | score et décision pour un dossier complet (446 variables brutes) |
+| `GET /predict/{sk_id_curr}` | même chose pour un client connu (fichier monté en volume) |
+
+Les routes `/predict` demandent une clé dans l'en-tête `X-API-Key`. Le dossier exemple du
+contrat (médianes et modalités les plus fréquentes, aucune donnée réelle) sert de requête type :
+
+```bash
+python -c "import json; print(json.dumps(json.load(open('artefacts/contrat.json'))['exemple']))" > dossier.json
+curl -s -X POST http://localhost:8000/predict \
+     -H "X-API-Key: $API_KEY" -H "Content-Type: application/json" -d @dossier.json
+# {"request_id": "0cf39072…", "sk_id_curr": null, "score": 0.0704, "decision": "accorde",
+#  "seuil": 0.08, "model_version": "credit-scoring-v3", "latency_ms": 43.3}
+```
+
+Erreurs : 401 (clé absente ou fausse), 404 (client inconnu), 413 (corps de plus de 64 Ko),
+422 (champ manquant, hors bornes ou mal typé : la réponse nomme les champs en cause), 429 (plus
+de 60 appels par minute et par adresse IP), 503 (fichier clients absent).
+
+## Déploiement continu
+
+`.github/workflows/ci.yml`, sur GitHub Actions :
+
+| Événement | Étapes |
+|---|---|
+| Pull Request vers `main` | ruff, tests avec couverture (base PostgreSQL de test), construction de l'image |
+| push sur `main` | les mêmes, puis image publiée sur GHCR (étiquette = SHA du commit), déploiement sur le VPS par SSH (`deploy/deploy.sh`, seule commande permise à la clé de la CI), smoke test externe sur `/health` |
+
+Si la nouvelle version ne répond pas avec le bon commit, `deploy.sh` relance la précédente et le
+pipeline passe au rouge : le service est rétabli en une dizaine de secondes. Configuration du
+serveur (utilisateur dédié, Docker sans root, Caddy en HTTPS) : `deploy/`.
 
 ## Données de production
 
