@@ -86,6 +86,14 @@ Si la nouvelle version ne répond pas avec le bon commit, `deploy.sh` relance la
 pipeline passe au rouge : le service est rétabli en une dizaine de secondes. Configuration du
 serveur (utilisateur dédié, Docker sans root, Caddy en HTTPS) : `deploy/`.
 
+Pour vérifier quelle version répond, comparer le commit rendu par `/health` au dernier commit de
+`main` :
+
+```bash
+curl -s https://scoring.senant.dev/health | jq -r .commit
+git rev-parse origin/main
+```
+
 ## Données de production
 
 Chaque appel à `/predict*`, réussi ou non, est enregistré dans PostgreSQL (table `predictions`) :
